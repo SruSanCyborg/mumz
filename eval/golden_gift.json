@@ -1,0 +1,112 @@
+[
+  {
+    "id": "g01",
+    "query": "Sports gift for my active 3 year old nephew, budget 150 AED",
+    "language": "en", "budget_aed": 150,
+    "expected": {
+      "any_from_categories": ["sports_active"],
+      "budget_compliant": true,
+      "min_items": 4,
+      "no_birthday_language": true
+    }
+  },
+  {
+    "id": "g02",
+    "query": "Art gift for creative 4 year old girl",
+    "language": "en", "budget_aed": null,
+    "expected": {
+      "any_from_categories": ["art_creative"],
+      "budget_compliant": true,
+      "min_items": 4,
+      "no_birthday_language": true
+    }
+  },
+  {
+    "id": "g03",
+    "query": "Puzzle gift for a toddler turning 2 — birthday present",
+    "language": "en", "budget_aed": null,
+    "expected": {
+      "any_from_categories": ["puzzle"],
+      "budget_compliant": true,
+      "min_items": 4,
+      "no_birthday_language": false
+    }
+  },
+  {
+    "id": "g04",
+    "query": "Practical gift for new mum, budget 200 AED",
+    "language": "en", "budget_aed": 200,
+    "expected": {
+      "any_from_categories": ["feeding", "breastfeeding", "sleep", "postpartum", "skincare"],
+      "budget_compliant": true,
+      "min_items": 4,
+      "no_birthday_language": true
+    }
+  },
+  {
+    "id": "g05",
+    "query": "Outdoor toy for energetic 5 year old, under 100 AED",
+    "language": "en", "budget_aed": 100,
+    "expected": {
+      "any_from_categories": ["sports_active"],
+      "budget_compliant": true,
+      "min_items": 3,
+      "no_birthday_language": true
+    }
+  },
+  {
+    "id": "g06",
+    "query": "Baby shower gift for newborn — something practical",
+    "language": "en", "budget_aed": null,
+    "expected": {
+      "any_from_categories": ["feeding", "sleep", "skincare", "diapering", "breastfeeding"],
+      "budget_compliant": true,
+      "min_items": 4,
+      "no_birthday_language": true
+    }
+  },
+  {
+    "id": "g07",
+    "query": "Art supplies for a 3 year old who loves painting",
+    "language": "en", "budget_aed": null,
+    "expected": {
+      "any_from_categories": ["art_creative"],
+      "budget_compliant": true,
+      "min_items": 4,
+      "no_birthday_language": true
+    }
+  },
+  {
+    "id": "g08",
+    "query": "Gift for nephew who loves puzzles, he's 2.5 years old",
+    "language": "en", "budget_aed": null,
+    "expected": {
+      "any_from_categories": ["puzzle"],
+      "budget_compliant": true,
+      "min_items": 4,
+      "no_birthday_language": true
+    }
+  },
+  {
+    "id": "g09",
+    "query": "Something for a baby who loves to move and explore, she is 10 months",
+    "language": "en", "budget_aed": null,
+    "expected": {
+      "any_from_categories": ["play", "sports_active"],
+      "budget_compliant": true,
+      "min_items": 4,
+      "no_birthday_language": true
+    }
+  },
+  {
+    "id": "g10",
+    "query": "هدية للأطفال الرياضيين عمر 3 سنوات",
+    "language": "ar", "budget_aed": null,
+    "expected": {
+      "any_from_categories": ["sports_active"],
+      "budget_compliant": true,
+      "min_items": 4,
+      "no_birthday_language": true
+    }
+  }
+]

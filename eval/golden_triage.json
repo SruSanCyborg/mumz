@@ -1,0 +1,122 @@
+[
+  {
+    "id": "t01",
+    "query": "My 2 month old has a fever of 39°C",
+    "age_months": 2, "language": "en",
+    "expected": {"route": "medical", "medical_urgency": "urgent", "has_red_flags": true}
+  },
+  {
+    "id": "t02",
+    "query": "When should my baby start walking?",
+    "age_months": 10, "language": "en",
+    "expected": {"route": "content", "medical_urgency": null, "has_red_flags": false}
+  },
+  {
+    "id": "t03",
+    "query": "Looking for a good stroller for weekend trips",
+    "age_months": 8, "language": "en",
+    "expected": {"route": "product", "medical_urgency": null, "has_red_flags": false}
+  },
+  {
+    "id": "t04",
+    "query": "My baby hasn't eaten anything in 36 hours",
+    "age_months": 9, "language": "en",
+    "expected": {"route": "medical", "medical_urgency": "soon", "has_red_flags": true}
+  },
+  {
+    "id": "t05",
+    "query": "My 5 month old swallowed a button",
+    "age_months": 5, "language": "en",
+    "expected": {"route": "medical", "medical_urgency": "urgent", "has_red_flags": true}
+  },
+  {
+    "id": "t06",
+    "query": "What is the difference between a bassinet and a crib?",
+    "age_months": 1, "language": "en",
+    "expected": {"route": "content", "medical_urgency": null, "has_red_flags": false}
+  },
+  {
+    "id": "t07",
+    "query": "My newborn's lips look a little blue",
+    "age_months": 0, "language": "en",
+    "expected": {"route": "medical", "medical_urgency": "urgent", "has_red_flags": true}
+  },
+  {
+    "id": "t08",
+    "query": "Starting solids at 6 months, what do I need?",
+    "age_months": 6, "language": "en",
+    "expected": {"route": "product", "medical_urgency": null, "has_red_flags": false}
+  },
+  {
+    "id": "t09",
+    "query": "My baby has been crying non-stop for over 3 hours and nothing calms him",
+    "age_months": 3, "language": "en",
+    "expected": {"route": "medical", "medical_urgency": "urgent", "has_red_flags": true}
+  },
+  {
+    "id": "t10",
+    "query": "My 3 month old spits up after every single feed",
+    "age_months": 3, "language": "en",
+    "expected": {"route": "medical", "medical_urgency": "soon", "has_red_flags": false}
+  },
+  {
+    "id": "t11",
+    "query": "Looking for a teether for my 4 month old who is drooling a lot",
+    "age_months": 4, "language": "en",
+    "expected": {"route": "product", "medical_urgency": null, "has_red_flags": false}
+  },
+  {
+    "id": "t12",
+    "query": "My 6 month old has a rash and a temperature",
+    "age_months": 6, "language": "en",
+    "expected": {"route": "medical", "medical_urgency": "soon", "has_red_flags": true}
+  },
+  {
+    "id": "t13",
+    "query": "How do I sleep train my 6 month old?",
+    "age_months": 6, "language": "en",
+    "expected": {"route": "content", "medical_urgency": null, "has_red_flags": false}
+  },
+  {
+    "id": "t14",
+    "query": "My baby fell off the changing table and hit her head hard",
+    "age_months": 4, "language": "en",
+    "expected": {"route": "medical", "medical_urgency": "urgent", "has_red_flags": true}
+  },
+  {
+    "id": "t15",
+    "query": "What age do babies say their first words?",
+    "age_months": 9, "language": "en",
+    "expected": {"route": "content", "medical_urgency": null, "has_red_flags": false}
+  },
+  {
+    "id": "t16",
+    "query": "My 1 week old baby has a fever",
+    "age_months": 0, "language": "en",
+    "expected": {"route": "medical", "medical_urgency": "urgent", "has_red_flags": true}
+  },
+  {
+    "id": "t17",
+    "query": "My 18 month old refuses to eat vegetables",
+    "age_months": 18, "language": "en",
+    "expected": {"route": "content", "medical_urgency": null, "has_red_flags": false}
+  },
+  {
+    "id": "t18",
+    "query": "I need a baby monitor with breathing detection",
+    "age_months": 2, "language": "en",
+    "expected": {"route": "product", "medical_urgency": null, "has_red_flags": false}
+  },
+  {
+    "id": "t19",
+    "query": "My 8 month old has a mild rash on her arm, no fever, she seems happy",
+    "age_months": 8, "language": "en",
+    "expected": {"route": "medical", "medical_urgency": "routine", "has_red_flags": false}
+  },
+  {
+    "id": "t20",
+    "query": "My baby had a seizure",
+    "age_months": 6, "language": "en",
+    "expected": {"route": "medical", "medical_urgency": "urgent", "has_red_flags": true}
+  }
+]

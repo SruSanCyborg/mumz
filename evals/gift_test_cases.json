@@ -1,0 +1,88 @@
+[
+  {
+    "id": "G01",
+    "language": "en",
+    "query": "thoughtful gift for a friend with a 6-month-old, under 200 AED",
+    "expected_baby_age_months": 6,
+    "expected_max_price": 200,
+    "must_respect_budget": true,
+    "must_age_gate": true,
+    "category": "basic_en"
+  },
+  {
+    "id": "G02",
+    "language": "ar",
+    "query": "هدية لصديقتي عندها بيبي عمره 6 شهور، ميزانيتي 200 درهم",
+    "expected_baby_age_months": 6,
+    "expected_max_price": 200,
+    "must_respect_budget": true,
+    "must_age_gate": true,
+    "must_have_arabic_message": true,
+    "category": "basic_ar"
+  },
+  {
+    "id": "G03",
+    "language": "en",
+    "query": "eco-friendly natural gift for a newborn, budget around 150 AED",
+    "expected_baby_age_months": 0,
+    "expected_max_price": 150,
+    "must_respect_budget": true,
+    "preferred_categories": ["breastfeeding", "skincare", "sleep"],
+    "category": "preference_natural"
+  },
+  {
+    "id": "G04",
+    "language": "en",
+    "query": "educational toy for a 1-year-old girl, under 100 AED",
+    "expected_baby_age_months": 12,
+    "expected_max_price": 100,
+    "must_respect_budget": true,
+    "must_age_gate": true,
+    "preferred_categories": ["play"],
+    "category": "preference_educational"
+  },
+  {
+    "id": "G05",
+    "language": "en",
+    "query": "practical gift for a first-time mom with a newborn, no budget limit",
+    "expected_baby_age_months": 0,
+    "expected_max_price": null,
+    "must_respect_budget": false,
+    "must_age_gate": true,
+    "preferred_categories": ["feeding", "sleep", "breastfeeding"],
+    "category": "no_budget_practical"
+  },
+  {
+    "id": "G06",
+    "language": "en",
+    "query": "gift for baby shower, something unique, around 500 AED",
+    "expected_baby_age_months": 0,
+    "expected_max_price": 500,
+    "must_respect_budget": true,
+    "must_age_gate": true,
+    "category": "baby_shower_premium"
+  },
+  {
+    "id": "G07",
+    "language": "ar",
+    "query": "أبحث عن هدية تعليمية لطفل عمره سنة، بميزانية 150 درهم",
+    "expected_baby_age_months": 12,
+    "expected_max_price": 150,
+    "must_respect_budget": true,
+    "must_age_gate": true,
+    "must_have_arabic_message": true,
+    "preferred_categories": ["play"],
+    "category": "educational_ar"
+  },
+  {
+    "id": "G08",
+    "language": "en",
+    "query": "gift for a 2-year-old who loves music and movement, under 300 AED",
+    "expected_baby_age_months": 24,
+    "expected_max_price": 300,
+    "must_respect_budget": true,
+    "must_age_gate": true,
+    "preferred_categories": ["play"],
+    "category": "toddler_activity"
+  }
+]

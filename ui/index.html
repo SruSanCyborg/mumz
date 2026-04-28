@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mumzworld Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Geist+Mono:wght@300;400;500&family=JetBrains+Mono:wght@300;400&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #F8F5EF;
+      --ink:      #1B1916;
+      --ink-2:    #5C5750;
+      --ink-3:    #9C9790;
+      --rule:     #DDD8CF;
+      --tint:     #EDECE6;
+      --accent:   #963020;
+      --urgent:   #8B2020;
+      --soon:     #7A5810;
+      --routine:  #2A6535;
+
+      --serif:   'Fraunces', Georgia, 'Times New Roman', serif;
+      --mono:    'Geist Mono', 'JetBrains Mono', 'Courier New', monospace;
+      --arabic:  'Noto Naskh Arabic', 'Traditional Arabic', 'Arial Unicode MS', serif;
+      --col:   700px;
+      --pad:   clamp(1.25rem, 5vw, 2.5rem);
+    }
+
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-optical-sizing: auto;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* ── Layout ───────────────────────────────────── */
+    .wrap { max-width: var(--col); margin: 0 auto; padding: 0 var(--pad); }
+
+    /* ── Masthead ─────────────────────────────────── */
+    .masthead {
+      padding: 3.5rem 0 2rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .mast-rule-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .mast-rule-row::before,
+    .mast-rule-row::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .mast-kicker {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .mast-title {
+      font-size: clamp(2.4rem, 6vw, 3.75rem);
+      font-weight: 300;
+      font-variation-settings: 'opsz' 72;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      text-align: center;
+    }
+    .mast-sub {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      text-align: center;
+      margin-top: 0.9rem;
+    }
+    .mast-date {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--ink-3);
+      text-align: center;
+      margin-top: 0.4rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Mode nav ─────────────────────────────────── */
+    .mode-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-label {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-right: 0.25rem;
+    }
+    .mode-btn {
+      background: none;
+      border: none;
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--ink-3);
+      cursor: pointer;
+      padding-bottom: 1px;
+      border-bottom: 1px solid transparent;
+      transition: color .15s, border-color .15s;
+      line-height: 1.4;
+    }
+    .mode-btn.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .mode-btn:hover:not(.active) { color: var(--ink-2); }
+    .nav-dot { color: var(--rule); font-size: 0.75rem; user-select: none; }
+
+    /* ── Form ─────────────────────────────────────── */
+    .form-section { padding: 2.5rem 0 1rem; }
+    .form-section.hidden { display: none; }
+
+    .field { margin-bottom: 1.75rem; }
+    .field-row { display: flex; gap: 2.5rem; margin-bottom: 1.75rem; }
+    .field-row .field { flex: 1; margin-bottom: 0; }
+
+    .f-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      margin-bottom: 0.55rem;
+    }
+
+    textarea, input[type="number"] {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--serif);
+      font-optical-sizing: auto;
+      font-size: 1rem;
+      color: var(--ink);
+      padding: 0.4rem 0 0.5rem;
+      outline: none;
+      resize: none;
+      transition: border-color .15s;
+      line-height: 1.65;
+      -moz-appearance: textfield;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+    textarea:focus, input:focus { border-bottom-color: var(--ink); }
+    textarea::placeholder, input::placeholder { color: var(--ink-3); font-style: italic; }
+
+    /* Lang toggle */
+    .lang-toggle { display: flex; align-items: center; gap: 0.5rem; }
+    .lang-btn {
+      background: none;
+      border: none;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-3);
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: color .15s, border-color .15s;
+    }
+    .lang-btn.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .lang-btn:hover:not(.active) { color: var(--ink-2); }
+    .lang-dot { color: var(--rule); font-family: var(--mono); font-size: 0.65rem; }
+
+    /* Submit */
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 0.25rem;
+    }
+    .btn-submit {
+      background: var(--ink);
+      color: var(--bg);
+      border: none;
+      font-family: var(--serif);
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      padding: 0.6rem 1.6rem;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-submit:hover { background: var(--ink-2); }
+    .btn-submit:disabled { background: var(--rule); color: var(--ink-3); cursor: not-allowed; }
+    .status-txt {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+    }
+
+    /* ── Results ──────────────────────────────────── */
+    .results { display: none; padding-bottom: 5rem; }
+    .results.on { display: block; }
+    .divider { height: 1px; background: var(--rule); margin: 2.5rem 0; }
+
+    /* Section header */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .sec-head-label {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .sec-head-line { flex: 1; height: 1px; background: var(--rule); }
+
+    /* Meta strip */
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 1.75rem; }
+    .meta-cell { display: flex; flex-direction: column; gap: 0.25rem; }
+    .meta-key {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .meta-val {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+    .meta-val.medical { color: var(--accent); }
+    .meta-val.urgent  { color: var(--urgent); }
+    .meta-val.soon    { color: var(--soon); }
+    .meta-val.routine { color: var(--routine); }
+
+    /* Pull quote */
+    .pull-quote {
+      font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+      font-weight: 300;
+      font-style: italic;
+      font-variation-settings: 'opsz' 24;
+      line-height: 1.65;
+      padding: 1.25rem 0 1.25rem 1.5rem;
+      border-left: 2px solid var(--ink);
+      margin: 1.5rem 0;
+      color: var(--ink);
+    }
+    .pull-quote.rtl {
+      padding: 1.25rem 1.5rem 1.25rem 0;
+      border-left: none;
+      border-right: 2px solid var(--ink);
+      text-align: right;
+      direction: rtl;
+      font-family: var(--arabic);
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.9;
+    }
+
+    /* Tags */
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--rule);
+      padding: 0.15rem 0.55rem;
+      color: var(--ink-2);
+      background: var(--tint);
+    }
+
+    /* Tinted block (red flags, article ref) */
+    .tint-block {
+      background: var(--tint);
+      padding: 1.1rem 1.4rem;
+      margin-top: 1rem;
+    }
+    .tint-label {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 0.45rem;
+    }
+    .tint-body { font-size: 0.9rem; color: var(--ink-2); line-height: 1.6; }
+
+    /* Product list (triage) */
+    .prod-list { margin-top: 1.25rem; }
+    .prod-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background .12s;
+    }
+    .prod-row:first-child { border-top: 1px solid var(--rule); }
+    .prod-row:hover { background: var(--tint); padding-left: 0.5rem; padding-right: 0.5rem; margin: 0 -0.5rem; }
+    .prod-sku {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      flex-shrink: 0;
+      width: 6rem;
+    }
+    .prod-name { font-size: 0.92rem; flex: 1; }
+    .prod-price {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+
+    /* Gift filters row */
+    .gift-filters {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .gift-filters .field { flex: 1; min-width: 120px; margin-bottom: 0; }
+
+    select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--ink);
+      padding: 0.4rem 0 0.5rem;
+      outline: none;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color .15s;
+    }
+    select:focus { border-bottom-color: var(--ink); }
+    select option { background: var(--bg); color: var(--ink); }
+
+    /* Top pick badge */
+    .top-pick-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .top-pick-badge::before {
+      content: '✦';
+      font-size: 0.65rem;
+    }
+    .gift-item.top-pick {
+      border-top: 2px solid var(--ink);
+      background: var(--tint);
+      padding: 2rem 1.25rem;
+      margin: 0 -1.25rem;
+    }
+    .gift-item.top-pick:hover {
+      background: var(--rule);
+      margin: 0 -1.25rem;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    /* Gift items */
+    .gift-meta {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+    .gift-item {
+      padding: 2rem 0;
+      border-top: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background .12s;
+    }
+    .gift-item:hover { background: var(--tint); padding-left: 0.75rem; padding-right: 0.75rem; margin: 0 -0.75rem; }
+    .gift-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.3rem;
+    }
+    .gift-sku {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .gift-price {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-2);
+    }
+    .gift-name {
+      font-size: 1.25rem;
+      font-weight: 400;
+      font-variation-settings: 'opsz' 18;
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+    }
+    .gift-verdict {
+      font-size: 0.95rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+    .gift-verdict.rtl {
+      text-align: right;
+      direction: rtl;
+      font-family: var(--arabic);
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.9;
+    }
+
+    /* Gift messages */
+    .msg-section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+    .msg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.25rem; }
+    .msg-block label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .msg-body {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--ink-2);
+      background: var(--tint);
+      padding: 1rem 1.2rem;
+      cursor: pointer;
+      transition: background .15s;
+      white-space: pre-wrap;
+    }
+    .msg-body.rtl {
+      text-align: right;
+      direction: rtl;
+      font-family: var(--arabic);
+      font-size: 0.925rem;
+      line-height: 1.9;
+    }
+    .msg-body:hover { background: var(--rule); }
+    .msg-hint {
+      font-family: var(--mono);
+      font-size: 0.52rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      text-align: right;
+      margin-top: 0.3rem;
+    }
+
+    /* Reasoning */
+    .reasoning-btn {
+      background: none;
+      border: none;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+      transition: color .15s;
+      padding: 0;
+    }
+    .reasoning-btn:hover { color: var(--ink-2); }
+    .reasoning-arrow { transition: transform .15s; display: inline-block; }
+    .reasoning-btn.open .reasoning-arrow { transform: rotate(90deg); }
+    .reasoning-body {
+      display: none;
+      margin-top: 0.6rem;
+      padding: 1rem 1.25rem;
+      background: var(--tint);
+      font-size: 0.875rem;
+      font-style: italic;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+    .reasoning-body.on { display: block; }
+
+    /* Error */
+    .err-block {
+      border-left: 2px solid var(--accent);
+      padding: 1rem 1.4rem;
+      margin: 1.5rem 0;
+    }
+    .err-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 1.5rem 0 2rem;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-txt {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    /* ── Progress bar ─────────────────────────────── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 1px;
+      background: var(--ink);
+      width: 0;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #progress-bar.filling {
+      opacity: 1;
+      transition: width 100s cubic-bezier(0.06, 0.02, 0.35, 1), opacity 0.3s ease;
+      width: 82%;
+    }
+    #progress-bar.done {
+      opacity: 0;
+      transition: width 0.2s ease, opacity 0.5s ease 0.25s;
+      width: 100%;
+    }
+
+    /* ── PDP Modal ───────────────────────────────── */
+    @keyframes sheetPop {
+      0%   { transform: scale(0.88) translateY(24px); opacity: 0; }
+      65%  { transform: scale(1.018) translateY(-3px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes sparkPulse {
+      0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+      50%       { opacity: 0.35; transform: scale(0.65) rotate(180deg); }
+    }
+    .pdp-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(27,25,22,0.6);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .pdp-overlay.on {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .pdp-sheet {
+      background: var(--bg);
+      width: 100%;
+      max-width: var(--col);
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 2rem 2.5rem 2.5rem;
+      position: relative;
+    }
+    .pdp-overlay.on .pdp-sheet {
+      animation: sheetPop 0.38s cubic-bezier(0.34, 1.15, 0.64, 1) forwards;
+    }
+    .pdp-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .pdp-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pdp-spark {
+      color: var(--accent);
+      font-size: 0.9rem;
+      animation: sparkPulse 2.8s ease-in-out infinite;
+      display: inline-block;
+    }
+    .pdp-close {
+      background: none;
+      border: none;
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--ink-3);
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+      transition: color .15s;
+    }
+    .pdp-close:hover { color: var(--ink); }
+
+    .pdp-meta {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 0.75rem;
+    }
+    .pdp-headline {
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 300;
+      font-variation-settings: 'opsz' 36;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+    .pdp-tagline {
+      font-size: 1rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink-2);
+      margin-bottom: 1.5rem;
+    }
+    .pdp-price-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .pdp-price {
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .pdp-customize-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pdp-customize-toggle input[type="checkbox"] { display: none; }
+    .pdp-toggle-track {
+      width: 28px;
+      height: 15px;
+      background: var(--rule);
+      border-radius: 8px;
+      position: relative;
+      transition: background .2s;
+      flex-shrink: 0;
+    }
+    .pdp-toggle-track::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 11px; height: 11px;
+      background: var(--bg);
+      border-radius: 50%;
+      transition: transform .2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .pdp-customize-toggle input:checked ~ .pdp-toggle-track { background: var(--ink); }
+    .pdp-customize-toggle input:checked ~ .pdp-toggle-track::after { transform: translateX(13px); }
+    .pdp-toggle-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .pdp-customize-panel {
+      display: none;
+      background: var(--tint);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    .pdp-customize-panel.on { display: flex; }
+    .pdp-custom-field { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 100px; }
+    .pdp-custom-field label {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .pdp-custom-field input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      color: var(--ink);
+      padding: 0.25rem 0;
+      outline: none;
+      width: 100%;
+    }
+    .pdp-custom-field input:focus { border-bottom-color: var(--ink); }
+    .pdp-regen-btn {
+      background: var(--ink);
+      color: var(--bg);
+      border: none;
+      font-family: var(--serif);
+      font-size: 0.8rem;
+      padding: 0.45rem 1.2rem;
+      cursor: pointer;
+      transition: background .15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pdp-regen-btn:hover { background: var(--ink-2); }
+    .pdp-regen-btn:disabled { background: var(--rule); color: var(--ink-3); cursor: not-allowed; }
+
+    .pdp-description {
+      font-size: 0.975rem;
+      line-height: 1.72;
+      color: var(--ink-2);
+      margin-bottom: 1.4rem;
+    }
+    .pdp-bullets {
+      list-style: none;
+      margin-bottom: 1.75rem;
+    }
+    .pdp-bullets li {
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+    }
+    .pdp-bullets li::before {
+      content: '–';
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+    /* ── Doodle section ──────────────────────────── */
+    @keyframes drawIn {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes detailFadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes doodleFloat {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      40%     { transform: translateY(-6px) rotate(1.5deg); }
+      70%     { transform: translateY(-3px) rotate(-1deg); }
+    }
+    @keyframes scaleBarGrow {
+      from { width: 0; }
+      to   { width: var(--bar-w, 80px); }
+    }
+
+    .pdp-doodle-section {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 1.75rem 0 2rem;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 2rem;
+    }
+    .pdp-doodle-wrap {
+      flex-shrink: 0;
+      width: 108px;
+      height: 108px;
+      cursor: pointer;
+      transition: filter .2s;
+    }
+    .pdp-doodle-wrap:hover { filter: opacity(0.75); }
+    .pdp-doodle-wrap:hover svg { animation: doodleFloat 2.4s ease-in-out infinite; }
+    .pdp-doodle-wrap svg { width: 100%; height: 100%; overflow: visible; display: block; }
+
+    .draw-main {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      animation: drawIn 1.1s 0.15s ease forwards;
+    }
+    .draw-detail {
+      fill: none;
+      stroke: var(--ink-2);
+      stroke-width: 1;
+      stroke-linecap: round;
+      opacity: 0;
+      animation: detailFadeIn 0.4s 1.15s ease forwards;
+    }
+    .draw-dot {
+      opacity: 0;
+      animation: detailFadeIn 0.35s 1.25s ease forwards;
+    }
+
+    .pdp-scale-info { flex: 1; }
+    .pdp-scale-kicker {
+      font-family: var(--mono);
+      font-size: 0.54rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 0.6rem;
+      opacity: 0;
+      animation: detailFadeIn 0.4s 1.35s ease forwards;
+    }
+    .pdp-scale-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      opacity: 0;
+      animation: detailFadeIn 0.4s 1.45s ease forwards;
+    }
+    .pdp-scale-bar {
+      height: 2px;
+      background: var(--ink);
+      width: 0;
+      position: relative;
+      animation: scaleBarGrow 0.85s 1.5s cubic-bezier(0.4,0,0.2,1) forwards;
+    }
+    .pdp-scale-bar::before, .pdp-scale-bar::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      width: 2px;
+      height: 10px;
+      background: var(--ink);
+    }
+    .pdp-scale-bar::before { left: 0; }
+    .pdp-scale-bar::after  { right: 0; }
+    .pdp-scale-text {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--ink-2);
+      line-height: 1.55;
+      opacity: 0;
+      animation: detailFadeIn 0.4s 1.65s ease forwards;
+    }
+    .pdp-rec-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .pdp-rec-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+    .pdp-rec-line { flex: 1; height: 1px; background: var(--rule); }
+    .pdp-rec-grid { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .pdp-rec-card {
+      flex: 1;
+      min-width: 140px;
+      border: 1px solid var(--rule);
+      padding: 0.9rem 1rem;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .pdp-rec-card:hover { border-color: var(--ink-2); background: var(--tint); }
+    .pdp-rec-sku {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 0.3rem;
+    }
+    .pdp-rec-name {
+      font-size: 0.82rem;
+      line-height: 1.35;
+      margin-bottom: 0.4rem;
+      font-variation-settings: 'opsz' 14;
+    }
+    .pdp-rec-price {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-2);
+    }
+
+    .pdp-loading {
+      text-align: center;
+      padding: 3rem 0;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    /* ── Urgent / soon warning banner ───────────── */
+    .warn-banner {
+      display: flex;
+      gap: 0.85rem;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.25rem;
+      border-left: 3px solid var(--urgent);
+      background: rgba(139,32,32,0.05);
+    }
+    .warn-banner.soon-warn {
+      border-left-color: var(--soon);
+      background: rgba(122,88,16,0.05);
+    }
+    .warn-banner.rtl { border-left: none; border-right: 3px solid var(--urgent); direction: rtl; }
+    .warn-banner.soon-warn.rtl { border-right-color: var(--soon); }
+    .warn-banner-icon {
+      flex-shrink: 0;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .warn-banner-head {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--urgent);
+      margin-bottom: 0.35rem;
+    }
+    .warn-banner.soon-warn .warn-banner-head { color: var(--soon); }
+    .warn-banner-text {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* ── Wait card ───────────────────────────────── */
+    #wait-card {
+      display: none;
+      margin-top: 1.75rem;
+      padding: 1.1rem 1.4rem;
+      border-left: 2px solid var(--rule);
+    }
+    #wait-card.on { display: block; }
+    .wait-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    #wait-doodle {
+      flex-shrink: 0;
+      width: 78px;
+      height: 78px;
+      opacity: 1;
+      transition: opacity 0.42s ease;
+    }
+    #wait-doodle.fade { opacity: 0; }
+    #wait-doodle svg { width: 100%; height: 100%; overflow: visible; display: block; }
+    .wait-text-col { min-width: 0; flex: 1; }
+    .wait-label {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 0.55rem;
+    }
+    #wait-fact {
+      font-size: 0.95rem;
+      font-style: italic;
+      font-weight: 300;
+      font-variation-settings: 'opsz' 18;
+      color: var(--ink-2);
+      line-height: 1.65;
+      transition: opacity 0.5s ease;
+    }
+    #wait-fact.fade { opacity: 0; }
+
+    /* Responsive */
+    @media (max-width: 520px) {
+      .field-row { flex-direction: column; gap: 1.5rem; }
+      .msg-grid  { grid-template-columns: 1fr; }
+      .meta-strip { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div class="wrap">
+
+  <!-- ── Masthead ─────────────────────────────────── -->
+  <header class="masthead">
+    <div class="mast-rule-row">
+      <span class="mast-kicker">Mumzworld</span>
+    </div>
+    <h1 class="mast-title">Intelligence Engine</h1>
+    <p class="mast-sub">Triage · Gift Discovery · English &amp; Arabic</p>
+    <p class="mast-date" id="mast-date"></p>
+  </header>
+
+  <!-- ── Nav ──────────────────────────────────────── -->
+  <nav class="mode-nav">
+    <span class="nav-label">Mode</span>
+    <button class="mode-btn active" data-mode="triage">Worry Triage</button>
+    <span class="nav-dot">·</span>
+    <button class="mode-btn" data-mode="gift">Gift Finder</button>
+  </nav>
+
+  <!-- ── Triage form ───────────────────────────────── -->
+  <section id="triage-form" class="form-section">
+    <div class="field-row">
+      <div class="field">
+        <label class="f-label" for="t-age">Child's age — months</label>
+        <input type="number" id="t-age" min="0" max="60" value="6" placeholder="0–60">
+      </div>
+      <div class="field">
+        <label class="f-label">Language</label>
+        <div class="lang-toggle">
+          <button class="lang-btn active" data-lang="en" data-for="triage">EN</button>
+          <span class="lang-dot">·</span>
+          <button class="lang-btn" data-lang="ar" data-for="triage">AR</button>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="f-label" for="t-query">Describe your concern</label>
+      <textarea id="t-query" rows="4" placeholder="What's worrying you? Write in English or Arabic…"></textarea>
+    </div>
+    <div class="action-row">
+      <button class="btn-submit" id="t-submit">Submit →</button>
+      <span class="status-txt" id="t-status"></span>
+    </div>
+  </section>
+
+  <!-- ── Gift form ─────────────────────────────────── -->
+  <section id="gift-form" class="form-section hidden">
+    <div class="field">
+      <label class="f-label">Language</label>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en" data-for="gift">EN</button>
+        <span class="lang-dot">·</span>
+        <button class="lang-btn" data-lang="ar" data-for="gift">AR</button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="f-label" for="g-query">Describe what you're looking for</label>
+      <textarea id="g-query" rows="4" placeholder="e.g. thoughtful gift for a friend with a 6-month-old, under 200 AED, she likes natural products…"></textarea>
+    </div>
+    <div class="gift-filters">
+      <div class="field">
+        <label class="f-label" for="g-budget">Budget (AED) — optional</label>
+        <input type="number" id="g-budget" min="0" placeholder="Any budget">
+      </div>
+      <div class="field">
+        <label class="f-label" for="g-category">Category — optional</label>
+        <select id="g-category">
+          <option value="">Any category</option>
+          <option value="art_creative">Art &amp; Creative</option>
+          <option value="sports_active">Sports &amp; Active</option>
+          <option value="play">Play &amp; Activity</option>
+          <option value="sleep">Sleep</option>
+          <option value="feeding">Feeding</option>
+          <option value="solids">Weaning &amp; Solids</option>
+          <option value="teething">Teething</option>
+          <option value="stroller">Stroller</option>
+          <option value="travel">Travel</option>
+          <option value="carriers">Baby Carriers</option>
+          <option value="skincare">Skincare</option>
+          <option value="diapering">Diapering</option>
+          <option value="safety">Safety</option>
+          <option value="postpartum">Postpartum</option>
+        </select>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="btn-submit" id="g-submit">Find gifts →</button>
+      <span class="status-txt" id="g-status"></span>
+    </div>
+  </section>
+
+  <!-- ── PDP Modal ──────────────────────────────────── -->
+  <div class="pdp-overlay" id="pdp-overlay">
+    <div class="pdp-sheet" id="pdp-sheet">
+      <div class="pdp-topbar">
+        <div class="pdp-label">
+          <span class="pdp-spark">✦</span>
+          Product Detail Page
+        </div>
+        <button class="pdp-close" id="pdp-close">×</button>
+      </div>
+      <div id="pdp-body"><div class="pdp-loading">Generating…</div></div>
+    </div>
+  </div>
+
+  <!-- ── Wait card ──────────────────────────────────── -->
+  <div id="wait-card">
+    <div class="wait-inner">
+      <div id="wait-doodle"></div>
+      <div class="wait-text-col">
+        <div class="wait-label">While you wait</div>
+        <p id="wait-fact"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Results ───────────────────────────────────── -->
+  <section id="results" class="results">
+    <div class="divider"></div>
+    <div id="results-inner"></div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────── -->
+  <footer>
+    <div class="footer-row">
+      <span class="footer-txt">Mumzworld Intelligence · Prototype</span>
+      <span class="footer-txt">OpenRouter · Free tier</span>
+    </div>
+  </footer>
+
+</div><!-- /wrap -->
+
+<script>
+  // ── Auto-detect RTL input in textareas ──────────────────
+  document.querySelectorAll('textarea').forEach(ta => {
+    ta.addEventListener('input', () => {
+      const arabic = /[؀-ۿ]/.test(ta.value);
+      ta.style.direction = arabic ? 'rtl' : 'ltr';
+      ta.style.fontFamily = arabic ? 'var(--arabic)' : 'var(--serif)';
+      ta.style.textAlign = arabic ? 'right' : 'left';
+    });
+  });
+
+  // ── Date ────────────────────────────────────────────────
+  document.getElementById('mast-date').textContent = new Date().toLocaleDateString(
+    'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }
+  );
+
+  // ── State ────────────────────────────────────────────────
+  let mode = 'triage';
+  const lang = { triage: 'en', gift: 'en' };
+  // Stores the last successful query per mode so lang toggle can re-fetch
+  const lastQuery = { triage: null, gift: null };
+
+  // ── Mode switch ──────────────────────────────────────────
+  document.querySelectorAll('.mode-btn').forEach(btn =>
+    btn.addEventListener('click', () => {
+      mode = btn.dataset.mode;
+      document.querySelectorAll('.mode-btn').forEach(b =>
+        b.classList.toggle('active', b === btn)
+      );
+      document.getElementById('triage-form').classList.toggle('hidden', mode !== 'triage');
+      document.getElementById('gift-form').classList.toggle('hidden', mode !== 'gift');
+      document.getElementById('results').classList.remove('on');
+    })
+  );
+
+  // ── Lang toggles ────────────────────────────────────────
+  document.querySelectorAll('.lang-btn').forEach(btn =>
+    btn.addEventListener('click', () => {
+      const s = btn.dataset.for;
+      if (lang[s] === btn.dataset.lang) return; // already active
+      lang[s] = btn.dataset.lang;
+      document.querySelectorAll(`.lang-btn[data-for="${s}"]`).forEach(b =>
+        b.classList.toggle('active', b === btn)
+      );
+      // If a result is visible for this mode, re-fetch in the new language
+      const hasResult = document.getElementById('results').classList.contains('on');
+      if (hasResult && s === mode && lastQuery[s]) {
+        const q = lastQuery[s];
+        if (s === 'triage') {
+          call(
+            () => post('/api/triage', { query: q.query, age_months: q.age, language: lang.triage }),
+            renderTriage, 't-submit', 't-status'
+          );
+        } else {
+          call(
+            () => post('/api/gift', { query: q.query, language: lang.gift, budget_aed: q.budget || null, category: q.category || null }),
+            renderGift, 'g-submit', 'g-status'
+          );
+        }
+      }
+    })
+  );
+
+  // ── Triage submit ────────────────────────────────────────
+  document.getElementById('t-submit').addEventListener('click', () => {
+    const q = document.getElementById('t-query').value.trim();
+    const a = parseInt(document.getElementById('t-age').value) || 0;
+    if (!q) return;
+    lastQuery.triage = { query: q, age: a };
+    call(
+      () => post('/api/triage', { query: q, age_months: a, language: lang.triage }),
+      renderTriage, 't-submit', 't-status'
+    );
+  });
+
+  // ── Gift submit ──────────────────────────────────────────
+  document.getElementById('g-submit').addEventListener('click', () => {
+    const q      = document.getElementById('g-query').value.trim();
+    const budget = parseFloat(document.getElementById('g-budget').value) || null;
+    const cat    = document.getElementById('g-category').value || null;
+    if (!q) return;
+    lastQuery.gift = { query: q, budget, category: cat };
+    call(
+      () => post('/api/gift', { query: q, language: lang.gift, budget_aed: budget, category: cat }),
+      renderGift, 'g-submit', 'g-status'
+    );
+  });
+
+  // ── Core fetch ───────────────────────────────────────────
+  function post(url, body) {
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  }
+
+  const WAIT_FACTS = [
+    "Babies recognise their mother's voice from inside the womb — the auditory system is active from week 18.",
+    "A newborn's stomach is roughly the size of a cherry on day one, growing to the size of a walnut by day ten.",
+    "Infants can distinguish all phonemes of every human language at birth. By 12 months they narrow to their native tongue.",
+    "Skin-to-skin contact in the first hour raises a newborn's blood sugar, temperature, and oxytocin simultaneously.",
+    "Babies are born with 300 bones. Many fuse over time — adults have 206.",
+    "The average parent loses 44 days of sleep in a baby's first year. Broken into 7-minute segments on bad nights.",
+    "Human breast milk changes composition within a single feed — foremilk is watery and thirst-quenching; hindmilk is rich in fat.",
+    "Babies don't produce tears for the first 3–4 weeks. Their tear ducts exist, but the volume is too small to see.",
+    "White noise works because the womb is surprisingly loud — around 80–90 dB, comparable to a vacuum cleaner.",
+    "A baby's brain doubles in size in the first year. By age 3 it has reached 80% of its adult volume.",
+    "The rooting reflex disappears at around 4 months — but the sucking reflex can persist until age 2.",
+    "Swaddling mimics the snug pressure of the womb and activates the calming reflex described by Dr Harvey Karp.",
+    "Babies can see colour from birth, but high contrast — black, white, and red — registers most clearly in the first weeks.",
+    "Talking to your baby narrows the word-gap: children spoken to frequently know 30 million more words by age 3.",
+    "Sleep cycles in infants last just 45–50 minutes versus 90 minutes in adults — hence the frequent night wakings.",
+  ];
+
+  const WAIT_FACTS_AR = [
+    "يتعرف الرضيع على صوت أمه من داخل الرحم — الجهاز السمعي يبدأ العمل منذ الأسبوع الثامن عشر.",
+    "معدة المولود في اليوم الأول بحجم حبة الكرز، وتكبر لتصبح بحجم الجوزة بحلول اليوم العاشر.",
+    "يميّز الأطفال الرضّع جميع أصوات اللغات البشرية عند الولادة، ثم يختصونها بلغتهم الأم بعمر 12 شهراً.",
+    "التلامس الجلدي في الساعة الأولى يرفع نسبة سكر الدم ودرجة الحرارة والأوكسيتوسين معاً.",
+    "يولد الطفل بـ 300 عظمة تندمج تدريجياً، ليصبح الجسم البالغ 206 عظمة فقط.",
+    "يفقد الوالدان في المتوسط 44 يوماً من النوم في السنة الأولى، مقسّمة إلى مقاطع لا تتجاوز 7 دقائق في الليالي الصعبة.",
+    "حليب الأم يتغير تركيبه خلال الرضعة الواحدة — الحليب الأمامي خفيف يروي العطش، والخلفي غني بالدهون.",
+    "لا يُنتج الأطفال دموعاً في الأسابيع الثلاثة إلى الأربعة الأولى، فقنوات الدمع موجودة لكن الكمية صغيرة جداً.",
+    "الضجيج الأبيض فعّال لأن الرحم صاخب بطبيعته — نحو 80 إلى 90 ديسيبل، كصوت مكنسة كهربائية.",
+    "يتضاعف حجم دماغ الطفل في السنة الأولى، ويبلغ 80% من حجمه البالغ بعمر ثلاث سنوات.",
+    "يختفي منعكس التجذير حول عمر 4 أشهر، لكن منعكس المص قد يستمر حتى عمر السنتين.",
+    "اللفّ يحاكي ضغط الرحم المريح ويفعّل «منعكس التهدئة» الذي وصفه الدكتور هارفي كارب.",
+    "يرى الأطفال الألوان منذ الولادة، لكن التباين العالي — الأسود والأبيض والأحمر — هو الأوضح في الأسابيع الأولى.",
+    "التحدث مع طفلكِ يُقلّص الهوّة اللغوية — الأطفال المُحادَثون يسمعون 30 مليون كلمة إضافية بعمر ثلاث سنوات.",
+    "دورة نوم الرضيع 45 إلى 50 دقيقة فقط مقابل 90 دقيقة للبالغين — وهذا يفسّر الاستيقاظ المتكرر ليلاً.",
+  ];
+
+  const WAIT_DOODLES = [
+    // rattle
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle class="draw-main" cx="100" cy="68" r="40"/>
+      <path class="draw-main" d="M100,108 L100,160"/>
+      <rect class="draw-main" x="84" y="156" width="32" height="18" rx="8"/>
+      <line class="draw-detail" x1="90" y1="122" x2="110" y2="122"/>
+      <line class="draw-detail" x1="90" y1="134" x2="110" y2="134"/>
+      <line class="draw-detail" x1="90" y1="146" x2="110" y2="146"/>
+      <path class="draw-detail" d="M76,55 C84,42 96,38 110,44"/>
+      <circle class="draw-dot" cx="87" cy="68" r="3.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="113" cy="78" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="101" cy="55" r="2.5" fill="var(--ink-2)"/>
+    </svg>`,
+    // rubber duck
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <ellipse class="draw-main" cx="96" cy="130" rx="52" ry="38"/>
+      <circle class="draw-main" cx="108" cy="72" r="28"/>
+      <path class="draw-main" d="M131,68 L155,60 L151,77 Z"/>
+      <path class="draw-detail" d="M68,122 C77,107 96,103 112,110"/>
+      <path class="draw-detail" d="M126,56 C132,49 142,51 148,58"/>
+      <circle class="draw-dot" cx="121" cy="62" r="5" fill="var(--ink)"/>
+    </svg>`,
+    // teddy bear
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle class="draw-main" cx="100" cy="132" r="42"/>
+      <circle class="draw-main" cx="100" cy="70" r="30"/>
+      <circle class="draw-main" cx="73" cy="46" r="14"/>
+      <circle class="draw-detail" cx="73" cy="46" r="8"/>
+      <circle class="draw-main" cx="127" cy="46" r="14"/>
+      <circle class="draw-detail" cx="127" cy="46" r="8"/>
+      <circle class="draw-dot" cx="91" cy="66" r="4" fill="var(--ink)"/>
+      <circle class="draw-dot" cx="109" cy="66" r="4" fill="var(--ink)"/>
+      <ellipse class="draw-detail" cx="100" cy="79" rx="7" ry="5"/>
+      <path class="draw-detail" d="M62,120 C50,110 46,126 56,132"/>
+      <path class="draw-detail" d="M138,120 C150,110 154,126 144,132"/>
+    </svg>`,
+    // 5-pointed star
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="draw-main" d="M100,28 L114,72 L162,72 L124,98 L138,144 L100,118 L62,144 L76,98 L38,72 L86,72 Z"/>
+      <line class="draw-detail" x1="100" y1="52" x2="100" y2="40"/>
+      <line class="draw-detail" x1="113" y1="58" x2="120" y2="50"/>
+      <line class="draw-detail" x1="87" y1="58" x2="80" y2="50"/>
+      <circle class="draw-dot" cx="100" cy="90" r="4" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="148" cy="78" r="2.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="52" cy="78" r="2.5" fill="var(--ink-2)"/>
+    </svg>`,
+    // pinwheel
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="draw-main" d="M100,100 C96,80 80,54 58,38 C72,60 90,82 100,100"/>
+      <path class="draw-main" d="M100,100 C120,96 146,80 162,58 C140,72 120,90 100,100"/>
+      <path class="draw-main" d="M100,100 C104,120 120,144 142,160 C128,138 110,118 100,100"/>
+      <path class="draw-main" d="M100,100 C80,104 54,120 38,142 C58,128 80,112 100,100"/>
+      <circle class="draw-main" cx="100" cy="100" r="8"/>
+      <line class="draw-main" x1="100" y1="108" x2="100" y2="172"/>
+      <circle class="draw-dot" cx="100" cy="100" r="3" fill="var(--ink)"/>
+    </svg>`,
+    // baby footprint
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="draw-main" d="M84,176 C68,176 56,160 56,142 C56,124 60,104 68,88 C76,72 84,66 94,66 C104,66 112,72 118,88 C124,104 124,124 118,142 C112,160 100,176 84,176 Z"/>
+      <circle class="draw-main" cx="112" cy="57" r="10"/>
+      <circle class="draw-detail" cx="126" cy="67" r="7"/>
+      <circle class="draw-detail" cx="134" cy="82" r="6"/>
+      <circle class="draw-detail" cx="134" cy="98" r="5.5"/>
+      <circle class="draw-detail" cx="128" cy="113" r="5"/>
+      <path class="draw-detail" d="M66,134 C68,122 76,118 88,122"/>
+    </svg>`,
+    // paper plane
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="draw-main" d="M176,100 L24,38 L24,162 Z"/>
+      <line class="draw-detail" x1="176" y1="100" x2="24" y2="100"/>
+      <path class="draw-detail" d="M94,68 L24,38"/>
+      <path class="draw-detail" d="M94,132 L24,162"/>
+      <circle class="draw-dot" cx="158" cy="93" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="142" cy="88" r="2" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="126" cy="83" r="1.5" fill="var(--ink-2)"/>
+    </svg>`,
+    // hot air balloon
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <ellipse class="draw-main" cx="100" cy="84" rx="56" ry="64"/>
+      <rect class="draw-main" x="80" y="144" width="40" height="28" rx="5"/>
+      <line class="draw-detail" x1="80" y1="144" x2="66" y2="148"/>
+      <line class="draw-detail" x1="120" y1="144" x2="134" y2="148"/>
+      <line class="draw-detail" x1="100" y1="20" x2="100" y2="148"/>
+      <path class="draw-detail" d="M46,60 C62,70 80,74 100,74 C120,74 138,70 154,60"/>
+      <path class="draw-detail" d="M44,102 C60,112 80,116 100,116 C120,116 140,112 156,102"/>
+      <circle class="draw-dot" cx="162" cy="46" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="40" cy="62" r="2.5" fill="var(--ink-2)"/>
+    </svg>`,
+    // rainbow + clouds
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="draw-main" d="M22,140 C22,74 56,28 100,28 C144,28 178,74 178,140"/>
+      <path class="draw-detail" d="M42,140 C42,86 66,48 100,48 C134,48 158,86 158,140"/>
+      <path class="draw-detail" d="M62,140 C62,98 76,68 100,68 C124,68 138,98 138,140"/>
+      <circle class="draw-main" cx="32" cy="148" r="14"/>
+      <circle class="draw-detail" cx="20" cy="142" r="10"/>
+      <circle class="draw-detail" cx="46" cy="140" r="10"/>
+      <circle class="draw-main" cx="168" cy="148" r="14"/>
+      <circle class="draw-detail" cx="180" cy="142" r="10"/>
+      <circle class="draw-detail" cx="154" cy="140" r="10"/>
+      <circle class="draw-dot" cx="100" cy="28" r="3.5" fill="var(--ink-2)"/>
+    </svg>`,
+    // kite
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="draw-main" d="M100,22 L168,98 L100,150 L32,98 Z"/>
+      <line class="draw-detail" x1="100" y1="22" x2="100" y2="150"/>
+      <line class="draw-detail" x1="32" y1="98" x2="168" y2="98"/>
+      <path class="draw-main" d="M100,150 C107,162 93,172 100,184"/>
+      <path class="draw-detail" d="M95,158 C84,163 86,174 100,171"/>
+      <path class="draw-detail" d="M105,158 C116,163 114,174 100,171"/>
+      <path class="draw-detail" d="M100,150 C112,156 126,164 142,172"/>
+      <circle class="draw-dot" cx="100" cy="22" r="3.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="168" cy="98" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="32" cy="98" r="3" fill="var(--ink-2)"/>
+    </svg>`,
+    // crescent moon + stars
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="draw-main" d="M132,44 C114,50 98,68 98,90 C98,114 116,132 140,132 C152,132 162,126 168,116 C158,124 142,126 128,116 C110,104 102,88 108,70 C112,58 122,50 132,44 Z"/>
+      <path class="draw-detail" d="M52,64 L54,73 L64,73 L56,79 L59,88 L52,83 L45,88 L48,79 L40,73 L50,73 Z"/>
+      <path class="draw-detail" d="M150,32 L152,38 L158,38 L153,42 L155,48 L150,44 L145,48 L147,42 L142,38 L148,38 Z"/>
+      <circle class="draw-dot" cx="78" cy="44" r="3.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="44" cy="112" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="172" cy="66" r="2.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="34" cy="150" r="2" fill="var(--ink-2)"/>
+    </svg>`,
+    // gift box
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect class="draw-main" x="38" y="102" width="124" height="74" rx="4"/>
+      <rect class="draw-main" x="32" y="82" width="136" height="26" rx="4"/>
+      <line class="draw-detail" x1="100" y1="82" x2="100" y2="176"/>
+      <line class="draw-detail" x1="32" y1="95" x2="168" y2="95"/>
+      <path class="draw-main" d="M100,82 C90,64 68,56 66,70 C64,82 80,84 100,82"/>
+      <path class="draw-main" d="M100,82 C110,64 132,56 134,70 C136,82 120,84 100,82"/>
+      <circle class="draw-dot" cx="100" cy="82" r="5" fill="var(--ink)"/>
+      <circle class="draw-dot" cx="62" cy="132" r="2.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="148" cy="152" r="2" fill="var(--ink-2)"/>
+    </svg>`,
+    // claude-style sparkle burst (✦ expanded)
+    `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="draw-main" d="M100,22 L108,92 L100,178 L92,92 Z"/>
+      <path class="draw-main" d="M22,100 L92,108 L178,100 L92,92 Z"/>
+      <path class="draw-main" d="M45,45 L92,95 L155,155 L105,108 Z"/>
+      <path class="draw-main" d="M155,45 L105,92 L45,155 L95,108 Z"/>
+      <circle class="draw-main" cx="100" cy="100" r="9"/>
+      <circle class="draw-dot" cx="100" cy="26" r="3.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="174" cy="100" r="3.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="100" cy="174" r="3.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="26" cy="100" r="3.5" fill="var(--ink-2)"/>
+    </svg>`,
+  ];
+
+  let _elapsedTimer = null;
+  let _factTimer    = null;
+  let _factIdx      = 0;
+  let _doodleIdx    = 0;
+  let _waitLang     = 'en';
+
+  function rotateFact() {
+    const el     = document.getElementById('wait-fact');
+    const doodle = document.getElementById('wait-doodle');
+    if (el) {
+      el.classList.add('fade');
+      setTimeout(() => {
+        const facts = _waitLang === 'ar' ? WAIT_FACTS_AR : WAIT_FACTS;
+        _factIdx = (_factIdx + 1) % facts.length;
+        el.textContent = facts[_factIdx];
+        el.classList.remove('fade');
+      }, 500);
+    }
+    if (doodle) {
+      doodle.classList.add('fade');
+      setTimeout(() => {
+        _doodleIdx = (_doodleIdx + 1) % WAIT_DOODLES.length;
+        doodle.innerHTML = WAIT_DOODLES[_doodleIdx];
+        doodle.classList.remove('fade');
+      }, 450);
+    }
+  }
+
+  function startProgress(statusId, curLang = 'en') {
+    _waitLang = curLang;
+    const ar  = curLang === 'ar';
+    const bar = document.getElementById('progress-bar');
+    const sta = document.getElementById(statusId);
+    bar.className = '';
+    bar.style.width = '0';
+    requestAnimationFrame(() => requestAnimationFrame(() => bar.className = 'filling'));
+
+    let secs = 0;
+    const fmt = s => {
+      if (!ar) return s < 60 ? `${s}s` : `${Math.floor(s/60)}m ${s%60<10?'0':''}${s%60}s`;
+      return s < 60 ? `${s} ث` : `${Math.floor(s/60)} د ${s%60<10?'0':''}${s%60} ث`;
+    };
+    const estimate = s => {
+      if (!ar) {
+        if (s < 20) return 'est. 20–40s';
+        if (s < 40) return 'est. 40–80s';
+        if (s < 70) return 'trying backup models…';
+        return 'almost there…';
+      } else {
+        if (s < 20) return 'المتوقع: 20–40 ث';
+        if (s < 40) return 'المتوقع: 40–80 ث';
+        if (s < 70) return 'نجرب نماذج احتياطية…';
+        return 'اقتربنا…';
+      }
+    };
+    const consulting = ar ? 'نستشير الأرشيف' : 'Consulting the archive';
+
+    sta.innerHTML = `${consulting} &mdash; <span id="elapsed">${ar?'0 ث':'0s'}</span> &nbsp;<span id="est-txt" style="opacity:.5">${estimate(0)}</span>`;
+    clearInterval(_elapsedTimer);
+    _elapsedTimer = setInterval(() => {
+      secs++;
+      const el  = document.getElementById('elapsed');
+      const est = document.getElementById('est-txt');
+      if (el)  el.textContent  = fmt(secs);
+      if (est) est.textContent = estimate(secs);
+    }, 1000);
+
+    // Wait card
+    const facts  = ar ? WAIT_FACTS_AR : WAIT_FACTS;
+    _factIdx   = Math.floor(Math.random() * facts.length);
+    _doodleIdx = Math.floor(Math.random() * WAIT_DOODLES.length);
+    const factEl   = document.getElementById('wait-fact');
+    const doodleEl = document.getElementById('wait-doodle');
+    const card     = document.getElementById('wait-card');
+    document.querySelector('.wait-label').textContent = ar ? 'في انتظارك' : 'While you wait';
+    card.style.direction  = ar ? 'rtl' : 'ltr';
+    card.style.fontFamily = ar ? 'var(--arabic)' : 'var(--serif)';
+    card.style.textAlign  = ar ? 'right' : 'left';
+    if (factEl)   factEl.textContent = facts[_factIdx];
+    if (doodleEl) doodleEl.innerHTML = WAIT_DOODLES[_doodleIdx];
+    card.classList.add('on');
+    clearInterval(_factTimer);
+    _factTimer = setInterval(rotateFact, 5000);
+  }
+
+  function stopProgress(statusId) {
+    clearInterval(_elapsedTimer);
+    clearInterval(_factTimer);
+    const bar = document.getElementById('progress-bar');
+    bar.className = 'done';
+    setTimeout(() => { bar.className = ''; bar.style.width = '0'; }, 800);
+    document.getElementById(statusId).textContent = '';
+    document.getElementById('wait-card').classList.remove('on');
+  }
+
+  async function call(fetchFn, renderFn, btnId, statusId) {
+    const btn = document.getElementById(btnId);
+    const res = document.getElementById('results');
+    btn.disabled = true;
+    startProgress(statusId, lang[mode] || 'en');
+    res.classList.remove('on');
+    try {
+      const r = await fetchFn();
+      if (!r.ok) {
+        const e = await r.json().catch(() => ({ detail: r.statusText }));
+        throw new Error(e.detail || 'Request failed');
+      }
+      const data = await r.json();
+      document.getElementById('results-inner').innerHTML = renderFn(data);
+      res.classList.add('on');
+      res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      attachCopy();
+      attachReasoning();
+    } catch (e) {
+      document.getElementById('results-inner').innerHTML = renderErr(e.message);
+      res.classList.add('on');
+    } finally {
+      btn.disabled = false;
+      stopProgress(statusId);
+    }
+  }
+
+  // ── Triage renderer ─────────────────────────────────────
+  function renderTriage(d) {
+    const ar = d.language === 'ar';
+    const titles = {
+      medical: 'Medical Triage', product: 'Product Recommendation',
+      content: 'Editorial Content', unclear: 'Clarification Needed',
+    };
+
+    let h = secHead(titles[d.route] || d.route);
+
+    // Meta strip
+    h += `<div class="meta-strip">
+      <div class="meta-cell">
+        <span class="meta-key">Route</span>
+        <span class="meta-val ${d.route}">${d.route}</span>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-key">Confidence</span>
+        <span class="meta-val">${Math.round(d.confidence * 100)}%</span>
+      </div>`;
+    if (d.medical_urgency) h += `
+      <div class="meta-cell">
+        <span class="meta-key">Urgency</span>
+        <span class="meta-val ${d.medical_urgency}">${d.medical_urgency}</span>
+      </div>`;
+    h += `</div>`;
+
+    // Warning banner for urgent / soon
+    if (d.medical_urgency === 'urgent') {
+      const head = ar
+        ? '⚠ اطلبي الرعاية الطبية فوراً'
+        : '⚠ Seek immediate care now';
+      const body = ar
+        ? 'يبدو أن هذا قد يستدعي رعاية طارئة. يُرجى الاتصال بطبيب الأطفال فوراً أو التوجه إلى أقرب طوارئ — لا تتأخري.'
+        : 'This sounds like it may need emergency attention. Please call your paediatrician immediately or go to your nearest emergency room — do not wait.';
+      h += `<div class="warn-banner${ar ? ' rtl' : ''}">
+        <div class="warn-banner-icon">🚨</div>
+        <div>
+          <div class="warn-banner-head">${x(head)}</div>
+          <div class="warn-banner-text"${ar ? ' dir="rtl"' : ''}>${x(body)}</div>
+        </div>
+      </div>`;
+    } else if (d.medical_urgency === 'soon') {
+      const head = ar
+        ? 'تواصلي مع طبيب الأطفال'
+        : 'Contact your paediatrician';
+      const body = ar
+        ? 'ننصح بالاتصال بطبيب الأطفال خلال الـ 24–48 ساعة القادمة لمناقشة هذه الأعراض.'
+        : 'We recommend calling your paediatrician within the next 24–48 hours to discuss these symptoms.';
+      h += `<div class="warn-banner soon-warn${ar ? ' rtl' : ''}">
+        <div class="warn-banner-icon">📋</div>
+        <div>
+          <div class="warn-banner-head">${x(head)}</div>
+          <div class="warn-banner-text"${ar ? ' dir="rtl"' : ''}>${x(body)}</div>
+        </div>
+      </div>`;
+    }
+
+    // Response
+    h += `<blockquote class="pull-quote${ar ? ' rtl' : ''}">${x(d.response_to_parent)}</blockquote>`;
+
+    // Red flags
+    if (d.medical_red_flags?.length) {
+      h += `<div class="tint-block">
+        <div class="tint-label">Red flags noted</div>
+        <div class="tag-row">${d.medical_red_flags.map(f => `<span class="tag">${x(f)}</span>`).join('')}</div>
+      </div>`;
+    }
+
+    // Products
+    if (d.product_details?.length) {
+      h += `<div class="prod-list">` + d.product_details.map(p => `
+        <div class="prod-row" data-sku="${x(p.sku)}" title="View product page">
+          <span class="prod-sku">${x(p.sku)}</span>
+          <span class="prod-name">${x(ar && p.name_ar ? p.name_ar : p.name)}</span>
+          ${p.price_aed != null ? `<span class="prod-price">AED ${p.price_aed}</span>` : ''}
+        </div>`).join('') + `</div>`;
+    }
+
+    // Article
+    if (d.content_article_id) {
+      h += `<div class="tint-block">
+        <div class="tint-label">Related article</div>
+        <div class="tint-body">${x(d.content_article_id)}</div>
+      </div>`;
+    }
+
+    h += reasoning(d.reasoning);
+    return h;
+  }
+
+  // ── Gift renderer ────────────────────────────────────────
+  function renderGift(d) {
+    const ar = d.language === 'ar';
+
+    let h = secHead('Gift Shortlist');
+
+    // Meta
+    const budgetStr = d.budget_aed ? `under ${d.budget_aed} AED` : 'no budget set';
+    const prefStr   = d.preferences?.length ? ` · ${d.preferences.join(', ')}` : '';
+    h += `<p class="gift-meta">${d.baby_age_months} months · ${x(budgetStr)} · ${x(d.occasion || 'general gift')}${x(prefStr)}</p>`;
+
+    // Items — top pick first, then the rest
+    const sorted = [...d.shortlist].sort((a, b) => (b.is_top_pick ? 1 : 0) - (a.is_top_pick ? 1 : 0));
+    sorted.forEach(item => {
+      const verdict = ar ? item.moms_verdict_ar : item.moms_verdict_en;
+      const topCls  = item.is_top_pick ? ' top-pick' : '';
+      const badge   = item.is_top_pick
+        ? `<div class="top-pick-badge">${ar ? 'الأنسب للهدية' : 'Top pick'}</div>`
+        : '';
+      h += `<div class="gift-item${topCls}" data-sku="${x(item.sku)}" title="View product page">
+        ${badge}
+        <div class="gift-item-top">
+          <span class="gift-sku">${x(item.sku)}</span>
+          <span class="gift-price">AED ${item.price_aed.toFixed(0)}</span>
+        </div>
+        <div class="gift-name">${x(item.name)}</div>
+        <p class="gift-verdict${ar ? ' rtl' : ''}">${x(verdict)}</p>
+      </div>`;
+    });
+
+    // Gift messages
+    h += `<div class="msg-section">
+      ${secHead('Ready-to-Send Gift Message')}
+      <div class="msg-grid">
+        <div class="msg-block">
+          <label>English</label>
+          <div class="msg-body" data-raw="${x(d.gift_message_en)}">${x(d.gift_message_en)}</div>
+          <div class="msg-hint">Click to copy</div>
+        </div>
+        <div class="msg-block">
+          <label>العربية</label>
+          <div class="msg-body rtl" data-raw="${x(d.gift_message_ar)}">${x(d.gift_message_ar)}</div>
+          <div class="msg-hint">Click to copy</div>
+        </div>
+      </div>
+    </div>`;
+
+    h += reasoning(d.reasoning);
+    return h;
+  }
+
+  // ── Helpers ──────────────────────────────────────────────
+  function secHead(label) {
+    return `<div class="sec-head">
+      <span class="sec-head-label">${label}</span>
+      <div class="sec-head-line"></div>
+    </div>`;
+  }
+
+  function reasoning(text) {
+    return `<button class="reasoning-btn">
+      <span class="reasoning-arrow">›</span> Model Reasoning
+    </button>
+    <div class="reasoning-body">${x(text)}</div>`;
+  }
+
+  function renderErr(msg) {
+    return `<div class="err-block">
+      <div class="err-label">Error</div>
+      <div>${x(msg)}</div>
+    </div>`;
+  }
+
+  function x(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // Unescape HTML entities for clipboard
+  function unescape(s) {
+    const t = document.createElement('textarea');
+    t.innerHTML = s;
+    return t.value;
+  }
+
+  function attachCopy() {
+    document.querySelectorAll('.msg-body[data-raw]').forEach(el => {
+      el.addEventListener('click', () => {
+        navigator.clipboard.writeText(unescape(el.dataset.raw)).then(() => {
+          const prev = el.style.background;
+          el.style.background = 'var(--rule)';
+          setTimeout(() => (el.style.background = prev), 700);
+        });
+      });
+    });
+  }
+
+  function attachReasoning() {
+    document.querySelectorAll('.reasoning-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('open');
+        btn.nextElementSibling.classList.toggle('on');
+      });
+    });
+  }
+
+  // ── PDP Modal ────────────────────────────────────────────
+  let _pdpCurrentSku = null;
+  let _pdpCurrentLang = 'en';
+
+  // Event delegation: prod-rows, gift-items, and PDP recommended cards
+  function _skuClickHandler(e) {
+    const row = e.target.closest('[data-sku]');
+    if (row) openPDP(row.dataset.sku);
+  }
+  document.getElementById('results-inner').addEventListener('click', _skuClickHandler);
+  document.getElementById('pdp-sheet').addEventListener('click', _skuClickHandler);
+
+  document.getElementById('pdp-close').addEventListener('click', closePDP);
+  document.getElementById('pdp-overlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('pdp-overlay')) closePDP();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closePDP();
+  });
+
+  function openPDP(sku, priceOverride = null, categoryOverride = null) {
+    _pdpCurrentSku = sku;
+    _pdpCurrentLang = lang[mode] || 'en';
+    const arPdp = _pdpCurrentLang === 'ar';
+    const overlay = document.getElementById('pdp-overlay');
+    // Localise modal chrome
+    document.querySelector('.pdp-label').innerHTML =
+      `<span class="pdp-spark">✦</span> ${arPdp ? 'صفحة تفاصيل المنتج' : 'Product Detail Page'}`;
+    document.getElementById('pdp-body').innerHTML =
+      `<div class="pdp-loading">${arPdp ? 'جارٍ التوليد…' : 'Generating…'}</div>`;
+    overlay.classList.add('on');
+    document.body.style.overflow = 'hidden';
+
+    const payload = { sku, language: _pdpCurrentLang };
+    if (priceOverride  != null) payload.price_override    = parseFloat(priceOverride);
+    if (categoryOverride)       payload.category_override = categoryOverride;
+
+    post('/api/pdp', payload)
+      .then(r => r.ok ? r.json() : r.json().then(e => Promise.reject(e.detail || 'Error')))
+      .then(data => {
+        document.getElementById('pdp-body').innerHTML = renderPDP(data);
+        attachPDPHandlers();
+        // Restore override state so user doesn't lose their customisation after regen
+        if (priceOverride != null || categoryOverride) {
+          const chk   = document.getElementById('pdp-customize-chk');
+          const panel = document.getElementById('pdp-customize-panel');
+          const pi    = document.getElementById('pdp-price-input');
+          const ci    = document.getElementById('pdp-cat-input');
+          const pe    = document.getElementById('pdp-display-price');
+          if (chk)   { chk.checked = true; }
+          if (panel) { panel.classList.add('on'); }
+          if (pi && priceOverride != null) { pi.value = priceOverride; }
+          if (ci && categoryOverride)      { ci.value = categoryOverride; }
+          if (pe && priceOverride != null) { pe.textContent = `AED ${priceOverride}`; }
+        }
+      })
+      .catch(err => {
+        document.getElementById('pdp-body').innerHTML =
+          `<div class="err-block"><div class="err-label">Error</div><div>${x(String(err))}</div></div>`;
+      });
+  }
+
+  function closePDP() {
+    document.getElementById('pdp-overlay').classList.remove('on');
+    document.body.style.overflow = '';
+  }
+
+  function renderPDP(d) {
+    const ar = d.language === 'ar';
+    const dir = ar ? ' dir="rtl"' : '';
+    const fontStyle = ar ? `font-family:var(--arabic);line-height:1.9;font-style:normal;` : '';
+
+    let h = `<p class="pdp-meta">${x(d.sku)}</p>`;
+    h += `<h2 class="pdp-headline"${dir} style="${fontStyle}">${x(d.headline)}</h2>`;
+    h += `<p class="pdp-tagline"${dir} style="${fontStyle}">${x(d.tagline)}</p>`;
+
+    // Price row + customize toggle
+    h += `<div class="pdp-price-row">
+      <span class="pdp-price" id="pdp-display-price">AED —</span>
+      <label class="pdp-customize-toggle">
+        <input type="checkbox" id="pdp-customize-chk">
+        <span class="pdp-toggle-track"></span>
+        <span class="pdp-toggle-label">${ar ? 'تخصيص' : 'Customise'}</span>
+      </label>
+    </div>`;
+
+    // Customize panel
+    h += `<div class="pdp-customize-panel" id="pdp-customize-panel"${ar?' dir="rtl"':''}>
+      <div class="pdp-custom-field">
+        <label>${ar ? 'السعر (درهم)' : 'Price (AED)'}</label>
+        <input type="number" id="pdp-price-input" placeholder="${ar ? 'مثال: 199' : 'e.g. 199'}">
+      </div>
+      <div class="pdp-custom-field">
+        <label>${ar ? 'الفئة' : 'Category'}</label>
+        <input type="text" id="pdp-cat-input" placeholder="${ar ? 'مثال: تغذية فاخرة' : 'e.g. premium feeding'}">
+      </div>
+      <button class="pdp-regen-btn" id="pdp-regen">${ar ? 'إعادة التوليد →' : 'Regenerate →'}</button>
+    </div>`;
+
+    // Description
+    h += `<p class="pdp-description"${dir} style="${fontStyle}">${x(d.description)}</p>`;
+
+    // Bullets
+    h += `<ul class="pdp-bullets"${dir}>` +
+      d.bullet_points.map(b => `<li style="${fontStyle}">${x(b)}</li>`).join('') +
+      `</ul>`;
+
+    // Doodle + scale section
+    h += pdpDoodle(d.sku, _pdpCatMap[d.sku] || 'default', ar);
+
+    // Recommended
+    if (d.recommended_details?.length) {
+      h += `<div class="pdp-rec-head"${ar?' dir="rtl"':''}>
+        <span class="pdp-rec-label">${ar ? 'اقتراحات أخرى' : 'Also consider'}</span>
+        <div class="pdp-rec-line"></div>
+      </div>
+      <div class="pdp-rec-grid">`;
+      d.recommended_details.forEach(p => {
+        const name = ar && p.name_ar ? p.name_ar : p.name;
+        h += `<div class="pdp-rec-card" data-sku="${x(p.sku)}">
+          <div class="pdp-rec-sku">${x(p.sku)} · ${x(p.category)}</div>
+          <div class="pdp-rec-name">${x(name)}</div>
+          ${p.price_aed != null ? `<div class="pdp-rec-price">AED ${p.price_aed}</div>` : ''}
+        </div>`;
+      });
+      h += `</div>`;
+    }
+
+    return h;
+  }
+
+  // ── Doodle data ──────────────────────────────────────────
+  const _pdpCatMap = {
+    'MZ-1001':'feeding','MZ-1002':'feeding','MZ-1003':'breastfeeding','MZ-1004':'breastfeeding',
+    'MZ-1005':'sleep','MZ-1006':'sleep',
+    'MZ-2001':'solids','MZ-2002':'solids','MZ-2003':'teething','MZ-2004':'teething',
+    'MZ-2005':'solids','MZ-2006':'feeding',
+    'MZ-3001':'play','MZ-3002':'play','MZ-3003':'stroller','MZ-3004':'solids',
+    'MZ-3005':'play','MZ-3006':'play',
+    'MZ-4001':'sleep','MZ-4002':'sleep','MZ-4003':'sleep',
+    'MZ-5001':'diapering','MZ-5002':'skincare','MZ-5003':'diapering',
+    'MZ-6001':'travel','MZ-6002':'carriers','MZ-6003':'travel',
+    'MZ-7001':'safety','MZ-7002':'play',
+    'MZ-8001':'play','MZ-8002':'play','MZ-8003':'play','MZ-8004':'potty',
+    'MZ-9001':'postpartum',
+    'MZ-8005':'sports_active','MZ-8006':'sports_active','MZ-8007':'sports_active',
+    'MZ-8008':'sports_active','MZ-8009':'sports_active',
+    'MZ-8010':'art_creative','MZ-8011':'art_creative','MZ-8012':'art_creative',
+    'MZ-8013':'art_creative','MZ-8014':'art_creative',
+    'MZ-8015':'puzzle','MZ-8016':'puzzle','MZ-8017':'puzzle','MZ-8018':'puzzle',
+  };
+
+  const _scaleData = {
+    'MZ-1001': { text: 'Sits in one palm',                          ar: 'يجلس في راحة اليد',                    w: 58 },
+    'MZ-1002': { text: 'Sits in one palm',                          ar: 'يجلس في راحة اليد',                    w: 58 },
+    'MZ-1003': { text: 'Smaller than your hand',                    ar: 'أصغر من يدك',                          w: 48 },
+    'MZ-1004': { text: 'About the size of a paperback',             ar: 'بحجم كتاب جيب',                        w: 88 },
+    'MZ-1005': { text: 'Bedside footprint — approx. 60 × 85 cm',   ar: 'بجانب السرير — نحو 60 × 85 سم',        w: 130 },
+    'MZ-1006': { text: 'Bedside bassinet — approx. 60 × 90 cm',    ar: 'سرير جانبي — نحو 60 × 90 سم',          w: 130 },
+    'MZ-2001': { text: 'Sits on a kitchen countertop',              ar: 'يجلس على رف المطبخ',                   w: 100 },
+    'MZ-2002': { text: 'Smaller than a pencil',                     ar: 'أصغر من قلم رصاص',                     w: 38 },
+    'MZ-2003': { text: 'Fits in a tiny fist',                       ar: 'يسع قبضة يد صغيرة',                    w: 44 },
+    'MZ-2004': { text: "Ring-sized — fits on a baby's wrist",       ar: 'بحجم خاتم — يلائم معصم طفلك',          w: 34 },
+    'MZ-2005': { text: 'Standard side-plate size',                  ar: 'بحجم طبق جانبي عادي',                  w: 72 },
+    'MZ-2006': { text: 'Smaller than a mug',                        ar: 'أصغر من كوب',                          w: 54 },
+    'MZ-3001': { text: 'Unfolds to the size of a yoga mat',         ar: 'يُفرد بحجم حصيرة يوغا',                w: 140 },
+    'MZ-3002': { text: 'About coffee-table sized',                  ar: 'بحجم طاولة قهوة',                      w: 132 },
+    'MZ-3003': { text: 'Folds to cabin-luggage size',               ar: 'يطوى بحجم حقيبة الكابينة',             w: 84 },
+    'MZ-3004': { text: 'Standard highchair footprint',              ar: 'مساحة كرسي الطعام العادية',             w: 94 },
+    'MZ-3005': { text: 'About the width of an armchair',            ar: 'بعرض كرسي أريكة',                      w: 100 },
+    'MZ-3006': { text: 'Roughly a doorway wide',                    ar: 'عرض باب تقريباً',                      w: 110 },
+    'MZ-4001': { text: 'Wraps snug around a newborn',               ar: 'يلتف بإحكام حول المولود',               w: 70 },
+    'MZ-4002': { text: 'Toddler sleeping bag — approx. 70 cm',      ar: 'كيس نوم للأطفال — نحو 70 سم',           w: 90 },
+    'MZ-4003': { text: 'About the size of a tin can',               ar: 'بحجم علبة معدنية',                     w: 52 },
+    'MZ-5001': { text: 'Standard nappy-pack size',                  ar: 'بحجم عبوة حفاضات عادية',               w: 84 },
+    'MZ-5002': { text: 'Fits in a nappy-bag pocket',                ar: 'يسع جيب حقيبة الحفاضات',               w: 60 },
+    'MZ-5003': { text: 'Fits in a nappy-bag pocket',                ar: 'يسع جيب حقيبة الحفاضات',               w: 60 },
+    'MZ-6001': { text: 'Rear-facing car seat',                      ar: 'مقعد سيارة عكسي الاتجاه',              w: 100 },
+    'MZ-6002': { text: 'Folds flat into a tote bag',                ar: 'يطوى مسطحاً في حقيبة يد',              w: 74 },
+    'MZ-6003': { text: 'Pops up to full playpen size',              ar: 'يُنصب بحجم قفص لعب كامل',              w: 130 },
+    'MZ-7001': { text: 'Under-mattress sensor, barely visible',     ar: 'مستشعر تحت المرتبة، لا يُرى',           w: 88 },
+    'MZ-7002': { text: 'Armchair-width bouncer',                    ar: 'أرجوحة بعرض كرسي أريكة',               w: 84 },
+    'MZ-8001': { text: '85 bricks fit in the storage box',          ar: '85 مكعباً في صندوق التخزين',            w: 78 },
+    'MZ-8002': { text: 'Cube — smaller than a tissue box',          ar: 'مكعب — أصغر من علبة مناديل',           w: 64 },
+    'MZ-8003': { text: "Fits in a toddler's palm",                  ar: 'يسع راحة يد طفل صغير',                 w: 48 },
+    'MZ-8004': { text: 'Folds flat — fits in a tote bag',           ar: 'يطوى مسطحاً في حقيبة يد',              w: 70 },
+    'MZ-9001': { text: 'Full recovery kit in one pouch',            ar: 'طقم تعافٍ كامل في حقيبة واحدة',         w: 74 },
+    'MZ-8005': { text: 'Child-sized — about a bicycle',             ar: 'بحجم دراجة أطفال',                     w: 120 },
+    'MZ-8006': { text: 'Folds compact for storage',                 ar: 'يطوى للتخزين بسهولة',                  w: 88 },
+    'MZ-8007': { text: 'Backyard-corner setup',                     ar: 'يُنصب في ركن الحديقة',                 w: 110 },
+    'MZ-8008': { text: "Wraps around a toddler's torso",            ar: 'يلتف حول جذع طفل صغير',                w: 66 },
+    'MZ-8009': { text: 'Over-door — no floor space needed',         ar: 'يُثبت فوق الباب — لا يحتاج مساحة',    w: 76 },
+    'MZ-8010': { text: 'Fits in a nappy-bag pocket',               ar: 'يسع جيب حقيبة الحفاضات',               w: 58 },
+    'MZ-8011': { text: 'Full easel — about a metre tall',           ar: 'حامل كامل — نحو متر ارتفاعاً',         w: 124 },
+    'MZ-8012': { text: '10 tubs fit in two hands',                 ar: '10 علب في كلتا اليدين',                w: 66 },
+    'MZ-8013': { text: 'Chunky crayons — fits a toddler\'s fist',  ar: 'أقلام سميكة — تسع قبضة طفل صغير',     w: 50 },
+    'MZ-8014': { text: 'Kit box — about a shoebox size',           ar: 'صندوق الطقم — بحجم علبة أحذية',        w: 80 },
+    'MZ-8015': { text: '8 chunky pieces — fits a toddler bag',    ar: '8 قطع كبيرة — تسع حقيبة طفل',          w: 68 },
+    'MZ-8016': { text: 'Compact set — smaller than a cereal box', ar: 'طقم صغير — أصغر من علبة حبوب',         w: 72 },
+    'MZ-8017': { text: '6 large pieces — coffee-table size',      ar: '6 قطع كبيرة — بحجم طاولة قهوة',        w: 96 },
+    'MZ-8018': { text: 'Box about the size of a hardback book',   ar: 'علبة بحجم كتاب مجلد',                  w: 76 },
+  };
+
+  function _dSVG(paths) {
+    return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`;
+  }
+
+  const _doodles = {
+    feeding: () => _dSVG(`
+      <path class="draw-main" d="M94,38 C91,40 88,50 88,62 L88,150 C88,159 93,164 100,164 C107,164 112,159 112,150 L112,62 C112,50 109,40 106,38 L104,24 C103,19 97,19 96,24 Z"/>
+      <line class="draw-detail" x1="90" y1="32" x2="110" y2="32"/>
+      <line class="draw-detail" x1="112" y1="85"  x2="121" y2="85"/>
+      <line class="draw-detail" x1="112" y1="107" x2="118" y2="107"/>
+      <line class="draw-detail" x1="112" y1="129" x2="121" y2="129"/>
+      <line class="draw-detail" x1="112" y1="150" x2="118" y2="150"/>
+      <line class="draw-detail" x1="91"  y1="98"  x2="109" y2="98"/>
+      <circle class="draw-dot" cx="100" cy="52" r="2.5" fill="var(--ink-3)"/>`),
+
+    breastfeeding: () => _dSVG(`
+      <path class="draw-main" d="M68,110 C68,82 82,60 100,60 C118,60 132,82 132,110 C132,130 124,146 112,154 L112,168 L88,168 L88,154 C76,146 68,130 68,110 Z"/>
+      <path class="draw-detail" d="M88,168 L88,178 C88,180 90,182 100,182 C110,182 112,180 112,178 L112,168"/>
+      <path class="draw-detail" d="M84,90 C84,78 91,70 100,70"/>
+      <circle class="draw-dot" cx="100" cy="110" r="5" fill="none" stroke="var(--ink-2)" stroke-width="1" class="draw-detail"/>`),
+
+    sleep: () => _dSVG(`
+      <path class="draw-main" d="M124,64 C124,42 110,26 92,26 C82,26 74,30 68,38 C80,40 90,48 95,61 C100,74 97,89 88,99 C93,102 99,103 106,101 C118,95 124,81 124,64 Z"/>
+      <path class="draw-detail" d="M148,42 L150,48 L156,48 L151,52 L153,58 L148,54 L143,58 L145,52 L140,48 L146,48 Z"/>
+      <path class="draw-detail" d="M158,70 L159,73 L162,73 L160,75 L161,77 L158,75 L155,77 L156,75 L154,73 L157,73 Z"/>
+      <circle class="draw-dot" cx="144" cy="28" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="165" cy="55" r="2" fill="var(--ink-2)"/>`),
+
+    play: () => _dSVG(`
+      <path class="draw-main" d="M100,28 L109,66 L149,66 L118,89 L130,127 L100,104 L70,127 L82,89 L51,66 L91,66 Z"/>
+      <circle class="draw-detail" cx="100" cy="88" r="12"/>
+      <circle class="draw-dot" cx="100" cy="88" r="3.5" fill="var(--ink-2)"/>`),
+
+    solids: () => _dSVG(`
+      <path class="draw-main" d="M55,110 C55,80 75,58 100,58 C125,58 145,80 145,110 C145,136 128,156 100,160 C72,156 55,136 55,110 Z"/>
+      <path class="draw-detail" d="M55,110 L145,110"/>
+      <path class="draw-detail" d="M100,58 L100,38 C100,34 103,30 106,28"/>
+      <path class="draw-detail" d="M100,38 C100,34 97,30 94,28"/>
+      <circle class="draw-dot" cx="80" cy="90" r="3" fill="var(--ink-3)"/>
+      <circle class="draw-dot" cx="100" cy="85" r="3" fill="var(--ink-3)"/>
+      <circle class="draw-dot" cx="120" cy="90" r="3" fill="var(--ink-3)"/>`),
+
+    teething: () => _dSVG(`
+      <path class="draw-main" d="M100,40 C122,40 140,58 140,80 C140,102 122,120 100,120 C78,120 60,102 60,80 C60,58 78,40 100,40 Z"/>
+      <path class="draw-main" d="M100,58 C112,58 122,68 122,80 C122,92 112,102 100,102 C88,102 78,92 78,80 C78,68 88,58 100,58 Z"/>
+      <path class="draw-detail" d="M100,20 L100,40"/>
+      <path class="draw-detail" d="M140,80 L160,80"/>
+      <path class="draw-detail" d="M100,120 L100,140"/>
+      <path class="draw-detail" d="M60,80 L40,80"/>
+      <circle class="draw-dot" cx="100" cy="80" r="4" fill="var(--ink-2)"/>`),
+
+    stroller: () => _dSVG(`
+      <path class="draw-main" d="M40,130 L60,60 L150,60 L150,110 C150,125 138,136 122,136 L80,136 C64,136 52,128 46,116"/>
+      <circle class="draw-main" cx="72"  cy="158" r="20"/>
+      <circle class="draw-main" cx="138" cy="158" r="20"/>
+      <path class="draw-detail" d="M60,60 L40,40"/>
+      <line class="draw-detail" x1="60" y1="60" x2="150" y2="60"/>
+      <circle class="draw-dot" cx="72"  cy="158" r="6"  fill="none" stroke="var(--ink-2)" stroke-width="1" class="draw-detail"/>
+      <circle class="draw-dot" cx="138" cy="158" r="6"  fill="none" stroke="var(--ink-2)" stroke-width="1" class="draw-detail"/>`),
+
+    travel: () => _dSVG(`
+      <circle class="draw-main" cx="100" cy="100" r="72"/>
+      <circle class="draw-detail" cx="100" cy="100" r="50"/>
+      <line class="draw-detail" x1="100" y1="28"  x2="100" y2="172"/>
+      <line class="draw-detail" x1="28"  y1="100" x2="172" y2="100"/>
+      <path class="draw-detail" d="M38,65 Q100,88 162,65"/>
+      <path class="draw-detail" d="M38,135 Q100,112 162,135"/>
+      <circle class="draw-dot" cx="100" cy="100" r="5" fill="var(--ink)"/>`),
+
+    carriers: () => _dSVG(`
+      <path class="draw-main" d="M100,172 C76,148 62,120 62,95 C62,68 79,42 100,22 C121,42 138,68 138,95 C138,120 124,148 100,172 Z"/>
+      <line class="draw-detail" x1="100" y1="22"  x2="100" y2="172"/>
+      <path class="draw-detail" d="M100,82 C88,74 77,73 68,76"/>
+      <path class="draw-detail" d="M100,82 C112,74 123,73 132,76"/>
+      <path class="draw-detail" d="M100,112 C86,104 74,104 64,107"/>
+      <path class="draw-detail" d="M100,112 C114,104 126,104 136,107"/>
+      <circle class="draw-dot" cx="100" cy="52" r="3" fill="var(--ink-3)"/>`),
+
+    skincare: () => _dSVG(`
+      <path class="draw-main" d="M100,175 C76,150 62,122 62,96 C62,68 79,42 100,22 C121,42 138,68 138,96 C138,122 124,150 100,175 Z"/>
+      <line class="draw-detail" x1="100" y1="22" x2="100" y2="175"/>
+      <path class="draw-detail" d="M100,78 C90,70 80,69 72,72"/>
+      <path class="draw-detail" d="M100,78 C110,70 120,69 128,72"/>
+      <path class="draw-detail" d="M100,108 C88,100 76,100 66,104"/>
+      <path class="draw-detail" d="M100,108 C112,100 124,100 134,104"/>
+      <circle class="draw-dot" cx="100" cy="48" r="3.5" fill="var(--ink-3)"/>`),
+
+    diapering: () => _dSVG(`
+      <path class="draw-main" d="M55,75 L100,42 L145,75 L145,130 L100,163 L55,130 Z"/>
+      <path class="draw-detail" d="M55,75 L145,130"/>
+      <path class="draw-detail" d="M145,75 L55,130"/>
+      <circle class="draw-dot" cx="100" cy="102" r="6" fill="none" stroke="var(--ink-2)" stroke-width="1.2" class="draw-detail"/>
+      <circle class="draw-dot" cx="100" cy="102" r="2.5" fill="var(--ink-2)"/>`),
+
+    safety: () => _dSVG(`
+      <path class="draw-main" d="M100,24 L138,40 L138,90 C138,118 122,144 100,162 C78,144 62,118 62,90 L62,40 Z"/>
+      <path class="draw-detail" d="M100,50 L120,58 L120,88 C120,104 112,118 100,128 C88,118 80,104 80,88 L80,58 Z"/>
+      <path class="draw-detail" d="M92,90 L97,95 L110,78"/>
+      <circle class="draw-dot" cx="100" cy="42" r="2.5" fill="var(--ink-2)"/>`),
+
+    postpartum: () => _dSVG(`
+      <path class="draw-main" d="M100,158 C72,138 48,112 48,86 C48,64 64,48 82,48 C90,48 97,52 100,58 C103,52 110,48 118,48 C136,48 152,64 152,86 C152,112 128,138 100,158 Z"/>
+      <path class="draw-detail" d="M100,158 L100,178"/>
+      <path class="draw-detail" d="M78,156 C68,164 60,172 58,178"/>
+      <path class="draw-detail" d="M122,156 C132,164 140,172 142,178"/>
+      <circle class="draw-dot" cx="100" cy="90" r="4" fill="var(--ink-2)"/>`),
+
+    potty: () => _dSVG(`
+      <path class="draw-main" d="M65,80 L65,140 C65,155 80,165 100,165 C120,165 135,155 135,140 L135,80 Z"/>
+      <path class="draw-main" d="M58,65 L142,65 L142,82 L58,82 Z"/>
+      <path class="draw-detail" d="M58,65 C58,55 65,48 78,48 L122,48 C135,48 142,55 142,65"/>
+      <line class="draw-detail" x1="65" y1="120" x2="135" y2="120"/>
+      <circle class="draw-dot" cx="100" cy="145" r="3.5" fill="var(--ink-3)"/>`),
+
+    art_creative: () => _dSVG(`
+      <path class="draw-main" d="M70,155 L70,65 C70,60 74,56 80,56 L120,56 C126,56 130,60 130,65 L130,155 Z"/>
+      <path class="draw-detail" d="M70,80 L130,80"/>
+      <path class="draw-detail" d="M78,68 L78,56"/>
+      <path class="draw-detail" d="M100,68 L100,56"/>
+      <path class="draw-detail" d="M122,68 L122,56"/>
+      <path class="draw-detail" d="M82,100 Q90,92 100,100 Q110,108 118,100"/>
+      <path class="draw-detail" d="M82,120 Q90,112 100,120 Q110,128 118,120"/>
+      <path class="draw-detail" d="M82,140 Q95,134 118,140"/>
+      <circle class="draw-dot" cx="83"  cy="90" r="3" fill="var(--accent)"/>
+      <circle class="draw-dot" cx="100" cy="90" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="117" cy="90" r="3" fill="var(--ink-2)"/>
+      <path class="draw-detail" d="M100,28 C100,28 90,40 100,56 C110,40 100,28 100,28 Z"/>`),
+
+    sports_active: () => _dSVG(`
+      <circle class="draw-main" cx="100" cy="100" r="54"/>
+      <path class="draw-detail" d="M100,46 C78,46 60,64 60,86 L140,86"/>
+      <path class="draw-detail" d="M60,114 C60,136 78,154 100,154 C122,154 140,136 140,114 L60,114"/>
+      <path class="draw-detail" d="M60,86 L60,114"/>
+      <path class="draw-detail" d="M140,86 L140,114"/>
+      <path class="draw-detail" d="M100,46 L100,154"/>
+      <path class="draw-detail" d="M76,50 C65,62 60,74 60,86"/>
+      <path class="draw-detail" d="M124,50 C135,62 140,74 140,86"/>
+      <path class="draw-detail" d="M76,150 C65,138 60,126 60,114"/>
+      <path class="draw-detail" d="M124,150 C135,138 140,126 140,114"/>
+      <circle class="draw-dot" cx="100" cy="100" r="4" fill="var(--ink)"/>
+      <circle class="draw-dot" cx="100" cy="46" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="100" cy="154" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="46" cy="100" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="154" cy="100" r="3" fill="var(--ink-2)"/>`),
+
+    puzzle: () => _dSVG(`
+      <rect class="draw-main" x="30" y="30" width="62" height="62" rx="5"/>
+      <path class="draw-detail" d="M92,55 C92,55 102,52 102,61 C102,70 92,67 92,67"/>
+      <path class="draw-detail" d="M55,92 C55,92 52,102 61,102 C70,102 67,92 67,92"/>
+      <rect class="draw-main" x="108" y="30" width="62" height="62" rx="5"/>
+      <path class="draw-detail" d="M108,55 C108,55 98,52 98,61 C98,70 108,67 108,67"/>
+      <path class="draw-detail" d="M133,92 C133,92 130,102 139,102 C148,102 145,92 145,92"/>
+      <rect class="draw-main" x="30" y="108" width="62" height="62" rx="5"/>
+      <path class="draw-detail" d="M92,133 C92,133 102,130 102,139 C102,148 92,145 92,145"/>
+      <path class="draw-detail" d="M55,108 C55,108 52,98 61,98 C70,98 67,108 67,108"/>
+      <rect class="draw-main" x="108" y="108" width="62" height="62" rx="5"/>
+      <path class="draw-detail" d="M108,133 C108,133 98,130 98,139 C98,148 108,145 108,145"/>
+      <path class="draw-detail" d="M133,108 C133,108 130,98 139,98 C148,98 145,108 145,108"/>
+      <circle class="draw-dot" cx="61" cy="61" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="139" cy="61" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="61" cy="139" r="3" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="139" cy="139" r="3" fill="var(--ink-2)"/>`),
+    default: () => _dSVG(`
+      <path class="draw-main" d="M100,22 L104,93 L175,100 L104,107 L100,178 L96,107 L25,100 L96,93 Z"/>
+      <path class="draw-main" d="M100,50 L103,93 M100,150 L97,107 M50,100 L93,97 M150,100 L107,103"/>
+      <circle class="draw-detail" cx="100" cy="100" r="14"/>
+      <circle class="draw-dot" cx="100" cy="100" r="4" fill="var(--ink)"/>
+      <circle class="draw-dot" cx="100" cy="58"  r="2.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="142" cy="100" r="2.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="100" cy="142" r="2.5" fill="var(--ink-2)"/>
+      <circle class="draw-dot" cx="58"  cy="100" r="2.5" fill="var(--ink-2)"/>`),
+  };
+
+  function pdpDoodle(sku, cat, ar) {
+    const doodleFn = _doodles[cat] || _doodles.default;
+    const scale    = _scaleData[sku] || { text: 'Palm-sized', ar: 'بحجم راحة اليد', w: 60 };
+    const kicker   = ar ? 'الحجم بلمحة' : 'Size at a glance';
+    const scaleText = ar ? (scale.ar || scale.text) : scale.text;
+    const svgStr   = doodleFn();
+    const rtlStyle = ar ? 'direction:rtl;text-align:right;font-family:var(--arabic);' : '';
+    return `<div class="pdp-doodle-section">
+      <div class="pdp-doodle-wrap" title="${ar ? 'مرجع الحجم' : 'Product scale illustration'}">${svgStr}</div>
+      <div class="pdp-scale-info" style="${rtlStyle}">
+        <div class="pdp-scale-kicker">${kicker}</div>
+        <div class="pdp-scale-bar-row">
+          <div class="pdp-scale-bar" style="--bar-w:${scale.w}px"></div>
+        </div>
+        <p class="pdp-scale-text">${x(scaleText)}</p>
+      </div>
+    </div>`;
+  }
+
+  function attachPDPHandlers() {
+    // Fill display price from catalog
+    const priceEl = document.getElementById('pdp-display-price');
+    if (priceEl && _pdpCurrentSku) {
+      const row = document.querySelector(`[data-sku="${_pdpCurrentSku}"] .prod-price,
+                                          [data-sku="${_pdpCurrentSku}"] .gift-price`);
+      if (row) {
+        const catalogPrice = row.textContent.trim();
+        priceEl.textContent = catalogPrice;
+        priceEl.dataset.catalog = catalogPrice;
+      }
+    }
+
+    // Customize toggle
+    const chk = document.getElementById('pdp-customize-chk');
+    const panel = document.getElementById('pdp-customize-panel');
+    if (chk && panel) {
+      chk.addEventListener('change', () => panel.classList.toggle('on', chk.checked));
+    }
+
+    // Live price preview
+    const priceInput = document.getElementById('pdp-price-input');
+    if (priceInput && priceEl) {
+      priceInput.addEventListener('input', () => {
+        const v = parseFloat(priceInput.value);
+        priceEl.textContent = isNaN(v) ? (priceEl.dataset.catalog || 'AED —') : `AED ${v}`;
+      });
+    }
+
+    // Regenerate
+    const regenBtn = document.getElementById('pdp-regen');
+    if (regenBtn) {
+      regenBtn.addEventListener('click', () => {
+        const price = document.getElementById('pdp-price-input').value || null;
+        const cat   = document.getElementById('pdp-cat-input').value   || null;
+        regenBtn.disabled = true;
+        regenBtn.textContent = '…';
+        document.getElementById('pdp-body').innerHTML = '<div class="pdp-loading">Regenerating…</div>';
+        openPDP(_pdpCurrentSku, price, cat);
+      });
+    }
+
+    // Recommended cards already have data-sku — handled by event delegation above
+  }
+</script>
+</body>
+</html>
