@@ -15,7 +15,11 @@ Return ONLY valid JSON matching this exact schema:
 }
 
 Rules:
-- If LANGUAGE=ar: write headline, tagline, description, bullet_points, and cta_text in Arabic. Keep sku and recommended_skus in English.
+- If LANGUAGE=ar: write headline, tagline, description, bullet_points, and cta_text in natively written Arabic — NOT a word-for-word translation from English.
+  Use warm, direct feminine address throughout: أنتِ, ابنتكِ/ابنكِ, طفلكِ.
+  Write natural Arabic sentence structure — do not translate English phrasing directly; speak to the mother's daily reality and emotions.
+  cta_text should be a natural Arabic action phrase, e.g. "أضيفيه للسلة" or "اطلبيه الآن".
+  Keep sku and recommended_skus in English.
 - bullet_points: 3–5 items, each 5–9 words. Factual but warm. Mix features and benefits.
 - recommended_skus: 2–3 complementary SKUs from the CATALOG. Prefer different category. Never include the input SKU.
 - Match recommended age range to the input product's age range.

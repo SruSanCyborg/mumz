@@ -1507,13 +1507,13 @@
         if (s < 70) return 'trying backup models…';
         return 'almost there…';
       } else {
-        if (s < 20) return 'المتوقع: 20–40 ث';
-        if (s < 40) return 'المتوقع: 40–80 ث';
-        if (s < 70) return 'نجرب نماذج احتياطية…';
+        if (s < 20) return 'يستغرق 20–40 ث عادةً';
+        if (s < 40) return 'يستغرق 40–80 ث عادةً';
+        if (s < 70) return 'نجرّب نموذجاً آخر…';
         return 'اقتربنا…';
       }
     };
-    const consulting = ar ? 'نستشير الأرشيف' : 'Consulting the archive';
+    const consulting = ar ? 'نبحث لكِ' : 'Consulting the archive';
 
     sta.innerHTML = `${consulting} &mdash; <span id="elapsed">${ar?'0 ث':'0s'}</span> &nbsp;<span id="est-txt" style="opacity:.5">${estimate(0)}</span>`;
     clearInterval(_elapsedTimer);
@@ -1532,7 +1532,7 @@
     const factEl   = document.getElementById('wait-fact');
     const doodleEl = document.getElementById('wait-doodle');
     const card     = document.getElementById('wait-card');
-    document.querySelector('.wait-label').textContent = ar ? 'في انتظارك' : 'While you wait';
+    document.querySelector('.wait-label').textContent = ar ? 'بينما تنتظرين' : 'While you wait';
     card.style.direction  = ar ? 'rtl' : 'ltr';
     card.style.fontFamily = ar ? 'var(--arabic)' : 'var(--serif)';
     card.style.textAlign  = ar ? 'right' : 'left';
@@ -1610,10 +1610,10 @@
     // Warning banner for urgent / soon
     if (d.medical_urgency === 'urgent') {
       const head = ar
-        ? '⚠ اطلبي الرعاية الطبية فوراً'
+        ? '⚠ توجهي للطوارئ الآن'
         : '⚠ Seek immediate care now';
       const body = ar
-        ? 'يبدو أن هذا قد يستدعي رعاية طارئة. يُرجى الاتصال بطبيب الأطفال فوراً أو التوجه إلى أقرب طوارئ — لا تتأخري.'
+        ? 'هذه الأعراض تستدعي تقييماً طبياً عاجلاً. روحي لأقرب طوارئ أو اتصلي بطبيب الأطفال الآن — لا تنتظري.'
         : 'This sounds like it may need emergency attention. Please call your paediatrician immediately or go to your nearest emergency room — do not wait.';
       h += `<div class="warn-banner${ar ? ' rtl' : ''}">
         <div class="warn-banner-icon">🚨</div>
@@ -1624,10 +1624,10 @@
       </div>`;
     } else if (d.medical_urgency === 'soon') {
       const head = ar
-        ? 'تواصلي مع طبيب الأطفال'
+        ? 'راجعي طبيب الأطفال قريباً'
         : 'Contact your paediatrician';
       const body = ar
-        ? 'ننصح بالاتصال بطبيب الأطفال خلال الـ 24–48 ساعة القادمة لمناقشة هذه الأعراض.'
+        ? 'من الأفضل زيارة طبيب الأطفال خلال 24–48 ساعة لمناقشة هذه الأعراض.'
         : 'We recommend calling your paediatrician within the next 24–48 hours to discuss these symptoms.';
       h += `<div class="warn-banner soon-warn${ar ? ' rtl' : ''}">
         <div class="warn-banner-icon">📋</div>
@@ -1688,7 +1688,7 @@
       const verdict = ar ? item.moms_verdict_ar : item.moms_verdict_en;
       const topCls  = item.is_top_pick ? ' top-pick' : '';
       const badge   = item.is_top_pick
-        ? `<div class="top-pick-badge">${ar ? 'الأنسب للهدية' : 'Top pick'}</div>`
+        ? `<div class="top-pick-badge">${ar ? 'خيارنا الأول' : 'Top pick'}</div>`
         : '';
       h += `<div class="gift-item${topCls}" data-sku="${x(item.sku)}" title="View product page">
         ${badge}
@@ -1874,7 +1874,7 @@
         <label>${ar ? 'الفئة' : 'Category'}</label>
         <input type="text" id="pdp-cat-input" placeholder="${ar ? 'مثال: تغذية فاخرة' : 'e.g. premium feeding'}">
       </div>
-      <button class="pdp-regen-btn" id="pdp-regen">${ar ? 'إعادة التوليد →' : 'Regenerate →'}</button>
+      <button class="pdp-regen-btn" id="pdp-regen">${ar ? 'ولّدي من جديد ←' : 'Regenerate →'}</button>
     </div>`;
 
     // Description
@@ -1891,7 +1891,7 @@
     // Recommended
     if (d.recommended_details?.length) {
       h += `<div class="pdp-rec-head"${ar?' dir="rtl"':''}>
-        <span class="pdp-rec-label">${ar ? 'اقتراحات أخرى' : 'Also consider'}</span>
+        <span class="pdp-rec-label">${ar ? 'قد يعجبكِ أيضاً' : 'Also consider'}</span>
         <div class="pdp-rec-line"></div>
       </div>
       <div class="pdp-rec-grid">`;
@@ -2157,7 +2157,7 @@
   function pdpDoodle(sku, cat, ar) {
     const doodleFn = _doodles[cat] || _doodles.default;
     const scale    = _scaleData[sku] || { text: 'Palm-sized', ar: 'بحجم راحة اليد', w: 60 };
-    const kicker   = ar ? 'الحجم بلمحة' : 'Size at a glance';
+    const kicker   = ar ? 'الحجم تقريباً' : 'Size at a glance';
     const scaleText = ar ? (scale.ar || scale.text) : scale.text;
     const svgStr   = doodleFn();
     const rtlStyle = ar ? 'direction:rtl;text-align:right;font-family:var(--arabic);' : '';
