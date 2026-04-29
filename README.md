@@ -5,6 +5,7 @@ A bilingual (EN/AR) AI assistant layer for Mumzworld — the Middle East's leadi
 **Stack:** FastAPI · OpenRouter (primary) · Groq (fallback) · BM25 retrieval · Pydantic-validated structured output with retry · Vanilla JS editorial UI
 
 **Repo:** https://github.com/SruSanCyborg/mumz
+
 **Vercel:** https://mumz-n6qllg0n1-sanjay-sivakumars-projects.vercel.app/
 
 ---
