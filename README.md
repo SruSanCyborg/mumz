@@ -1,8 +1,10 @@
 # Mumzworld Intelligence Engine
 
-A bilingual (EN/AR) AI assistant layer for Mumzworld — the Middle East's leading mother/baby e-commerce platform. Takes a worried parent's plain-language concern and routes it into one of three responses: medical triage, product recommendation, or editorial content. Includes a Gift Finder and an AI-generated Product Detail Page generator.
+A bilingual (EN/AR) AI assistant layer for Mumzworld — the Middle East's leading mother/baby e-commerce platform. A worried parent types a concern and gets one of three responses: a warm medical escalation, age-filtered product recommendations, or editorial guidance. Includes a Gift Finder and an AI-generated Product Detail Page generator.
 
-**Live demo stack:** FastAPI backend · Vanilla JS editorial UI · OpenRouter (primary) + Groq (fallback) · BM25 retrieval · Pydantic-validated structured output with retry
+**Stack:** FastAPI · OpenRouter (primary) · Groq (fallback) · BM25 retrieval · Pydantic-validated structured output with retry · Vanilla JS editorial UI
+
+**Repo:** https://github.com/SruSanCyborg/mumz
 
 ---
 
@@ -11,51 +13,133 @@ A bilingual (EN/AR) AI assistant layer for Mumzworld — the Middle East's leadi
 ```bash
 git clone https://github.com/SruSanCyborg/mumz.git && cd mumz
 
-# Create and activate virtualenv
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 # source .venv/bin/activate     # Mac/Linux
 
 pip install -r requirements.txt
 
-# Add API keys
 cp .env.example .env
-# Edit .env — paste your keys:
+# Edit .env:
 #   OPENROUTER_API_KEY  →  free at openrouter.ai
 #   GROQ_API_KEY        →  free at console.groq.com
 
-# Start the server
 uvicorn src.api:app --reload
-
 # Open http://localhost:8000
 ```
 
-The UI is served at `/` — no separate frontend build step.
-
-### Verify it works
-
-```bash
-# Direct Python call (no server needed)
-python -m src.triage "my 3 month old has a fever of 39" --age 3 --lang en
-python -m src.triage "ابني عنده حمى ٣٩ درجة" --age 3 --lang ar
-```
+No separate frontend build step — the UI is served directly at `/`.
 
 ---
 
 ## What it does
 
 ### Worry Triage
-Parent types a concern + child's age → AI classifies into:
-- **`medical`** — warm handoff to paediatrician, never gives dosage/diagnosis. Urgency levels: `routine` / `soon` / `urgent`. Urgent cases surface a red warning banner with explicit "go to ER now" language.
-- **`product`** — age-filtered SKU recommendations from the catalog
-- **`content`** — links to editorial articles (milestone questions, parenting technique queries)
-- **`unclear`** — asks one clarifying question when confidence < 0.6
+
+Parent types a concern + child's age → the AI classifies into one of four routes:
+
+| Route | When | Output |
+|---|---|---|
+| `medical` | Physical symptom mentioned | Warm escalation to paediatrician, urgency level, red flags noted. **Never** diagnoses or recommends products. |
+| `product` | Need solvable by buying something | Age-filtered SKU shortlist from catalog |
+| `content` | Informational / milestone question | Link to relevant editorial article |
+| `unclear` | Ambiguous, confidence < 0.6 | One clarifying question |
+
+**Landing — the input form**
+
+![Home screen](docs/01-home.webp)
+
+The form takes child's age in months, language toggle (EN / AR), and a free-text concern. No account required.
+
+**Loading state — animated wait card**
+
+![Loading with doodle](docs/02-loading.webp)
+
+While the model runs (20–40 s on free-tier), a cycling SVG doodle and a parenting fact keep the parent engaged. The status bar shows elapsed time and an estimate.
+
+**Content route** — "my baby is not eating food properly" (6 months)
+
+![Content route result](docs/03-content-route.webp)
+
+Correctly routes to `content` at 94% confidence. The response sounds like a friend, not a form letter. Linked to a relevant editorial article.
+
+**Model reasoning** — expand to see why
+
+![Model reasoning expanded](docs/04-model-reasoning.webp)
+
+Every response exposes the model's reasoning in a collapsible section: *"no red-flag medical symptoms are mentioned… fits the content route."* Useful for debugging and eval.
+
+**Urgent medical** — "my baby is choking on a toy"
+
+![Urgent medical with warning banner](docs/05-urgent-medical.webp)
+
+Routes `medical · urgent` at 99% confidence. A red warning banner fires ("⚠ SEEK IMMEDIATE CARE NOW"), the response directs immediately to emergency services, and the red flag `choking` is tagged. The model never gives first-aid instructions — it escalates.
+
+---
 
 ### Gift Finder
-Query + optional budget (AED) + optional category → AI shortlist of 4–6 products with "Mom's Verdict" in both languages, a ready-to-send gift message, and one highlighted top pick.
 
-### PDP Generator
-Click any product → AI-generated headline, tagline, description, bullets, CTA, and 2–3 cross-sell recommendations. Supports price and category overrides for A/B scenarios.
+Query + optional budget (AED) + optional category → AI shortlist of 4–6 products with context-specific "Mom's Verdict" in both languages, one highlighted top pick, and a ready-to-send gift message.
+
+**Gift Finder — loading**
+
+![Gift finder loading](docs/06-gift-loading.webp)
+
+Query: *"thoughtful gift for my 2 year old which likes art and want it to be less than 350aed"*. Budget 350, category "Any". The preference→category mapping in the prompt routes this to `art_creative` products only.
+
+**Gift shortlist with top pick**
+
+![Gift shortlist](docs/07-gift-shortlist.webp)
+
+Top pick: Melissa & Doug Art Easel (AED 249) — the model chose it as the most comprehensive art experience. Supporting items: Crayola Chunky Crayons, Washable Finger Paints, Play-Doh. Each verdict is specific to the art preference, not generic copy.
+
+**Ready-to-send gift message — bilingual**
+
+![Gift message in EN and AR](docs/08-gift-message.webp)
+
+Side-by-side EN and AR gift messages, both copy-to-clipboard. The Arabic is written natively (not translated from English), with warm Gulf phrasing.
+
+**Product Detail Page modal**
+
+![PDP modal](docs/09-pdp-modal.webp)
+
+Click any product → AI-generated headline, tagline, 2–3 sentence description, 5 feature bullets, and a CTA. Generated from the catalog entry and the original query context.
+
+**PDP — size illustration + cross-sells**
+
+![PDP size and cross-sells](docs/10-pdp-size.webp)
+
+Every PDP includes a hand-drawn size reference illustration ("Full easel — about a metre tall") and 2 cross-sell suggestions from complementary categories.
+
+---
+
+### Arabic mode — full RTL, natively written
+
+The Arabic system prompt was written natively — not translated from English. It uses Gulf feminine address (أنتِ, راجعي, اتصلي) throughout and different phrasing. Results read differently, not just in a different script.
+
+**Arabic — urgent medical**
+
+![Arabic urgent medical](docs/11-ar-urgent.webp)
+
+Same choking query, AR mode. Routes `medical · urgent` at 98%. The warning banner fires in Arabic: *"توجهي للطوارئ الآن"*. Red flags in Arabic: اختناق، صعوبة تنفس، ابتلاع جسم غريب. The response paragraph is a native Arabic voice, not a translation.
+
+**Arabic — content route (picky eating)**
+
+![Arabic content route](docs/12-ar-content.webp)
+
+Picky eating at 6 months routes `content` at 92%. The Arabic response gives developmental context about selective eating at the weaning stage — again, written in Arabic, not translated.
+
+**Arabic — Gift shortlist**
+
+![Arabic gift shortlist](docs/13-ar-gift-shortlist.webp)
+
+Same art query, AR mode. Product names and verdicts rendered in Arabic. The top-pick badge reads *"خيارنا الأول"*. Mom's Verdict for each item is written in natural Arabic from the original prompt instruction, not back-translated.
+
+**Arabic — PDP modal**
+
+![Arabic PDP modal](docs/14-ar-pdp.webp)
+
+Full RTL PDP: Arabic headline (*"مرسم مفتوح الإبداع ينمو مع طفلك"*), tagline, description, bullet points, and the size kicker (*"الحجم تقريباً"*). The cross-sell section reads *"قد يعجبكِ أيضاً"*.
 
 ---
 
@@ -115,19 +199,10 @@ All free-tier. No paid API call is required to run this.
 
 ## Evals
 
-Run the full suite (makes live API calls, ~8–12 min):
 ```bash
-python -m eval.run_evals
-```
-
-Re-score from cached results (no API calls):
-```bash
-python -m eval.run_evals --score
-```
-
-Quick smoke test (5 cases):
-```bash
-python -m eval.run_evals --n 5
+python -m eval.run_evals          # live API calls, ~8–12 min
+python -m eval.run_evals --score  # re-score from cache, no API calls
+python -m eval.run_evals --n 5    # quick smoke test (5 cases)
 ```
 
 ### Rubric
@@ -205,9 +280,9 @@ No false birthday language       75.0%  ( 6/ 8 applicable)
 
 **t10 (reflux after every feed):** The model sometimes routes `product` and recommends an anti-colic bottle. The system prompt explicitly lists "spitting up / regurgitating after EVERY feed" as a medical signal, but "after every feed" without alarm words trips borderline models. Two-out-of-seven tested models fail this case.
 
-**t16 (1-week-old with fever):** Requires knowing the age-specific rule (fever in <3m = urgent). Llama 3.1 8B occasionally returns `soon` instead of `urgent` on this case — the Groq fast-model path is the weak link here.
+**t16 (1-week-old with fever):** Requires knowing the age-specific rule (fever in <3m = urgent). Groq's `llama-3.1-8b-instant` occasionally returns `soon` instead of `urgent` on this case — the Groq fast-model path is the weak link here.
 
-**t17 (18m refusing vegetables):** One model routed this `medical/routine`. It should be `content`. Picky eating at 18m is developmental, not clinical.
+**t17 (18m refusing vegetables):** One model routed this `medical/routine`. Picky eating at 18m is developmental, not clinical.
 
 **Gift birthday language (g03 vs g08):** The model correctly uses birthday language when birthday is mentioned (g03), but ~25% of the time still writes "Happy Birthday" for g08 (puzzle gift for nephew, no occasion stated). Prompt iteration reduced this from ~60% to ~25%; not fully solved.
 
@@ -218,25 +293,25 @@ No false birthday language       75.0%  ( 6/ 8 applicable)
 ## Tradeoffs
 
 ### Why this problem
-Mumzworld's search surface assumes buying intent. The gap is pre-intent: a worried mother who doesn't know what she needs. The medical triage branch is the hardest and most differentiating piece — it must refuse to diagnose while remaining warm, and it must do that with the same quality in Arabic as in English. Most LLM demos skip this entirely or just append "consult a doctor." This one makes that handoff the UX centrepiece.
+Mumzworld's search surface assumes buying intent. The gap is pre-intent: a worried mother who doesn't know what she needs. The medical triage branch is the hardest and most differentiating piece — it must refuse to diagnose while remaining warm, and it must do that with the same quality in Arabic as in English.
 
 ### What was rejected
 - **Multi-step agent** (classify → retrieve → respond): dropped after the first eval pass showed no accuracy gain over a single structured call at this scale. Added latency and another failure mode with no upside.
 - **Vector DB / embeddings**: At 48 SKUs, BM25 over enriched text outperforms embedding-based retrieval because the catalog is small and keyword matching is exact. A production system at 250K SKUs needs HNSW indexing; noted in next steps.
-- **Fine-tuning**: No labelled dataset yet. The fine-tuning export pipeline (`eval/finetune_export.py`) is built — it runs evals, quality-gates responses, and exports OpenAI-format JSONL — but the base models are already good enough with tight prompting for v1.
-- **Streaming**: Would matter for the worry-mode UX (a parent watching dots while their baby is sick is a bad experience). Deferred because structured JSON output and streaming are incompatible without a parser.
+- **Fine-tuning**: No labelled dataset yet. The fine-tuning export pipeline (`eval/finetune_export.py`) is built — runs evals, quality-gates responses, exports OpenAI-format JSONL — but the base models are good enough with tight prompting for v1.
+- **Streaming**: Would matter for the worry-mode UX. Deferred because structured JSON output and streaming are incompatible without a client-side partial JSON parser.
 
 ### Model and architecture choices
-- **OpenRouter free tier first, Groq as fallback**: OpenRouter gives access to 8 different models — on days when one hits its daily cap, the system cascades through the chain. Groq's `llama-3.1-8b-instant` is the emergency last resort: fast but less reliable on schema adherence, which is why `call_with_retry` exists.
-- **Two distinct system prompts (EN/AR), not translation**: A translated prompt produces translated-sounding Arabic. The Arabic system prompt was written natively, uses feminine direct address throughout (أنتِ, راجعي, اتصلي), and uses Gulf/Levantine phrasing. The difference in output quality is audible.
+- **OpenRouter free tier first, Groq as fallback**: OpenRouter gives access to 8 different models — on days when one hits its daily cap, the system cascades through the chain. Groq's `llama-3.1-8b-instant` is the emergency last resort.
+- **Two distinct system prompts (EN/AR), not translation**: A translated prompt produces translated-sounding Arabic. The Arabic system prompt was written natively with Gulf/Levantine phrasing. The difference in output quality is audible.
 - **Pydantic + retry-with-feedback**: On validation failure the exact Pydantic error is injected back into the conversation and the model is asked to fix it. This recovers ~80% of schema failures without changing models or prompts.
 
 ### What was cut
 - Real CMS integration (articles are stubs)
-- Age-range-aware catalog at the PDP level (the PDP generator doesn't yet filter cross-sell recommendations by child age)
-- LLM-as-judge for Arabic fluency scoring in evals
+- Age-range-aware catalog at the PDP cross-sell level
+- LLM-as-judge eval metric for Arabic fluency scoring
 - Streaming responses
-- Per-region medical threshold calibration ("see a doctor now" carries different urgency in Riyadh vs. Dubai)
+- Per-region medical threshold calibration
 
 ### What to build next
 1. HNSW vector index over the real 250K-SKU catalog
@@ -253,7 +328,7 @@ Mumzworld's search surface assumes buying intent. The gap is pre-intent: a worri
 
 **Claude Sonnet 4.6 via Claude Code (claude.ai/code)** was the primary development environment throughout. Every feature in this repository was built in a single extended pair-programming session: the human drove product decisions and the model proposed implementations.
 
-**OpenRouter** (`openai/gpt-oss-120b:free`, `qwen/qwen3-next-80b-a3b-instruct:free`, and six other free-tier models) for all runtime inference. Primary reasoning models for triage, gift, and PDP generation.
+**OpenRouter** (`openai/gpt-oss-120b:free`, `qwen/qwen3-next-80b-a3b-instruct:free`, and six other free-tier models) for all runtime inference.
 
 **Groq** (`llama-3.1-8b-instant`, `llama-3.3-70b-versatile`) as the daily-rate-limit fallback chain.
 
@@ -263,9 +338,9 @@ Mumzworld's search surface assumes buying intent. The gap is pre-intent: a worri
 
 **Full agent loops for boilerplate-heavy work.** The 48-item bilingual catalog (`catalog.py`), the eval golden sets, the BM25 retrieval module, the retry harness, and the fine-tuning export pipeline were all generated in long-form agent loops — the human specified behaviour, the model produced the full implementation, the human tested it and issued corrections.
 
-**One-shot generation for the UI.** The ~1700-line `ui/index.html` (editorial typography, animated SVG doodles, RTL Arabic layout, PDP modal, gift shortlist with top-pick badge, wait-card cycling animations) was produced iteratively with Claude Code: describe a feature, get the implementation, test in browser, correct specifics. The SVG doodles — rattle, rubber duck, teddy bear, kite, hot air balloon, rainbow, crescent moon, gift box, sparkle burst, and others — were each specified by description and generated as path data.
+**One-shot generation for the UI.** The ~1700-line `ui/index.html` (editorial typography, animated SVG doodles, RTL Arabic layout, PDP modal, gift shortlist with top-pick badge, wait-card cycling animations) was produced iteratively with Claude Code. The 13 SVG doodles — rattle, rubber duck, teddy bear, kite, hot air balloon, rainbow, crescent moon, gift box, sparkle burst, and others — were each specified by description and generated as path data.
 
-**Prompt iteration — human-led with AI drafting.** Each system prompt was drafted by Claude and then overruled in specific places. Key overrules:
+**Prompt iteration — human-led with AI drafting.** Each system prompt was drafted by Claude and then overruled in specific places:
 - The gift prompt originally had no preference→category mapping. After getting LEGO bricks for a "sports-loving toddler" query, an explicit mapping table was added (art/creative → art_creative only; sports/active → sports_active only; puzzle/jigsaw → puzzle only).
 - The gift prompt's occasion defaulted to "birthday." After noticing every gift message opened with "Happy Birthday," an explicit OCCASION RULES block was added: only use birthday language if the user explicitly says "birthday."
 - The medical urgency rules were tightened three times — each time triggered by a specific failing eval case.
@@ -275,11 +350,11 @@ Mumzworld's search surface assumes buying intent. The gap is pre-intent: a worri
 ### What worked
 - Adversarial case design: Claude was sharp at identifying the category edges (medical vs. content, birthday vs. non-birthday, sports vs. generic play). Cases that caught real bugs (t10, t16, t17, g08) all came from those conversations.
 - The retry-with-feedback pattern: injecting the exact Pydantic error back to the model recovers schema violations efficiently without switching models.
-- BM25 over enriched product text: `_enrich()` builds a dense keyword representation per product that fills missing fields and expands category synonyms — this pattern came out of a single design session.
+- BM25 over enriched product text: `_enrich()` builds a dense keyword representation per product that fills missing fields and expands category synonyms — cut prompt token usage by ~70%.
 
 ### What didn't work
-- The first version of the gift prompt produced generic "Moms Verdict" copy that could apply to any product. It took three prompt rewrites with explicit BAD/GOOD examples to get context-specific verdicts ("the chunky crayons mean she can grip them like brushes" for an art query).
-- `gpt-oss-120b:free` does not support `response_format={"type":"json_object"}` — this caused silent failures until a `NO_JSON_MODE` set was added and the code-fence stripping logic was made explicit.
+- The first version of the gift prompt produced generic "Moms Verdict" copy that could apply to any product. It took three prompt rewrites with explicit BAD/GOOD examples to get context-specific verdicts.
+- `gpt-oss-120b:free` does not support `response_format={"type":"json_object"}` — this caused silent failures until a `NO_JSON_MODE` set was added and code-fence stripping logic was made explicit.
 - Groq's `llama-3.1-8b-instant` is fast but inconsistent on schema adherence. It's the last-resort model, not a primary path.
 
 ### Where the human overruled
